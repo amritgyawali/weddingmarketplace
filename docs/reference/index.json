@@ -12676,121 +12676,121 @@
     {
      "name": "queryKeys",
      "kind": "const",
-     "line": 6,
+     "line": 7,
      "signature": "= { … }",
-     "doc": ""
+     "doc": "React Query cache keys for every catalogue read, so queries and invalidations share one shape."
     },
     {
      "name": "useVenues",
      "kind": "hook",
-     "line": 24,
+     "line": 26,
      "signature": "(q: VenueQuery)",
-     "doc": ""
+     "doc": "Venue search results for a filter set; keeps the previous page while a new filter loads."
     },
     {
      "name": "useVenue",
      "kind": "hook",
-     "line": 27,
+     "line": 30,
      "signature": "(id: string)",
-     "doc": ""
+     "doc": "One venue by id; waits until an id is given."
     },
     {
      "name": "useSimilarVenues",
      "kind": "hook",
-     "line": 30,
+     "line": 34,
      "signature": "(id: string)",
-     "doc": ""
+     "doc": "Venues similar to the given one; waits until that venue has loaded."
     },
     {
      "name": "useCollections",
      "kind": "hook",
-     "line": 39,
+     "line": 44,
      "signature": "(city: string)",
-     "doc": ""
+     "doc": "The curated venue collections for a city."
     },
     {
      "name": "useVendors",
      "kind": "hook",
-     "line": 42,
+     "line": 48,
      "signature": "(p: Parameters<typeof api.getVendors>[0])",
-     "doc": ""
+     "doc": "Vendor listings for a category/city filter; keeps the previous results while loading."
     },
     {
      "name": "useVendor",
      "kind": "hook",
-     "line": 45,
+     "line": 52,
      "signature": "(id: string)",
-     "doc": ""
+     "doc": "One vendor by id; waits until an id is given."
     },
     {
      "name": "useFeaturedVendors",
      "kind": "hook",
-     "line": 48,
+     "line": 56,
      "signature": "(city: string, categoryId: string)",
-     "doc": ""
+     "doc": "Featured vendors of a category in a city; waits until both are set."
     },
     {
      "name": "useIdeas",
      "kind": "hook",
-     "line": 55,
+     "line": 64,
      "signature": "(p: { query?: string; category?: IdeaCategory | null })",
-     "doc": ""
+     "doc": "Inspiration ideas filtered by search text and category."
     },
     {
      "name": "useIdea",
      "kind": "hook",
-     "line": 58,
+     "line": 68,
      "signature": "(id: string)",
-     "doc": ""
+     "doc": "One inspiration idea by id."
     },
     {
      "name": "useStories",
      "kind": "hook",
-     "line": 61,
+     "line": 72,
      "signature": "()",
-     "doc": ""
+     "doc": "The editorial stories list."
     },
     {
      "name": "useStory",
      "kind": "hook",
-     "line": 63,
+     "line": 75,
      "signature": "(id: string)",
-     "doc": ""
+     "doc": "One editorial story by id."
     },
     {
      "name": "useRealWeddings",
      "kind": "hook",
-     "line": 66,
+     "line": 79,
      "signature": "()",
-     "doc": ""
+     "doc": "The real weddings gallery."
     },
     {
      "name": "useRealWedding",
      "kind": "hook",
-     "line": 68,
+     "line": 82,
      "signature": "(id: string)",
-     "doc": ""
+     "doc": "One real wedding by id."
     },
     {
      "name": "useSearch",
      "kind": "hook",
-     "line": 71,
+     "line": 86,
      "signature": "(q: string, city: string)",
-     "doc": ""
+     "doc": "Marketplace search across venues, vendors and ideas; runs once the text has two or more characters."
     },
     {
      "name": "useShortlistedVenues",
      "kind": "hook",
-     "line": 79,
+     "line": 95,
      "signature": "(ids: string[])",
-     "doc": ""
+     "doc": "The venues behind a list of shortlisted ids."
     },
     {
      "name": "useShortlistedVendors",
      "kind": "hook",
-     "line": 86,
+     "line": 103,
      "signature": "(ids: string[])",
-     "doc": ""
+     "doc": "The vendors behind a list of shortlisted ids."
     }
    ]
   },
@@ -15442,98 +15442,98 @@
     {
      "name": "estimateTotal",
      "kind": "function",
-     "line": 85,
+     "line": 86,
      "signature": "(serviceIds: string[], guests: number, events = 1): [number, number]",
-     "doc": ""
+     "doc": "Sums the low and high market estimates of several services for a guest count and number of functions."
     },
     {
      "name": "allocateBudget",
      "kind": "function",
-     "line": 99,
+     "line": 100,
      "signature": "(total: number, serviceIds: string[], guests: number, events = 1): Record<string, number>",
      "doc": "Split an overall budget across services by typical share, making sure\nper-guest services (catering) never fall below their minimum feasible cost."
     },
     {
      "name": "perUnitBudget",
      "kind": "function",
-     "line": 116,
+     "line": 117,
      "signature": "(serviceId: string, total: number, guests: number, events = 1): [number, number]",
      "doc": "Convert a total allocation into the service's own unit (per plate etc.)."
     },
     {
      "name": "runSheetFor",
      "kind": "function",
-     "line": 126,
+     "line": 128,
      "signature": "(type: EventType): RunItem[]",
-     "doc": ""
+     "doc": "The default pending run-sheet items for a function type."
     },
     {
      "name": "buildEvents",
      "kind": "function",
-     "line": 130,
+     "line": 133,
      "signature": "(input: PlanInput): ProjectEvent[]",
-     "doc": ""
+     "doc": "Turns the plan input into project functions, with provisional dates around the main event when none were confirmed."
     },
     {
      "name": "buildRequirements",
      "kind": "function",
-     "line": 155,
+     "line": 158,
      "signature": "(input: PlanInput, events: ProjectEvent[]): Requirement[]",
      "doc": ""
     },
     {
      "name": "RENAMED_TASK_TITLES",
      "kind": "const",
-     "line": 280,
+     "line": 283,
      "signature": ": Record<string, string>",
      "doc": "Checklist titles reworded since they were first saved on plans: old title → current title."
     },
     {
      "name": "taskTitleKey",
      "kind": "function",
-     "line": 288,
+     "line": 291,
      "signature": "(title: string)",
      "doc": "A task title in its current wording, so a plan saved with an older title isn't offered the same task again."
     },
     {
      "name": "WEDDING_ONLY_TASKS",
      "kind": "const",
-     "line": 291,
+     "line": 294,
      "signature": "= new Set( TASK_TEMPLATES.map((t) => t.title) .filter((title) => !CELEBRATION_TEMPLATES.som…",
      "doc": "Titles that only make sense for a wedding; older non-wedding plans drop them (store migrate v5). Old wordings count too."
     },
     {
      "name": "generateTasks",
      "kind": "function",
-     "line": 298,
+     "line": 301,
      "signature": "(mainDate: string, services: string[], customerName: string, coordinatorName = 'Your coordinator', occasion = 'wedding'): ProjectTask[]",
      "doc": "Personalised checklist for the occasion; overdue templates are compressed into the remaining time."
     },
     {
      "name": "suggestedTasks",
      "kind": "function",
-     "line": 326,
+     "line": 329,
      "signature": "(project: Project): ProjectTask[]",
      "doc": "Checklist tasks for the project's date and requested services that aren't on its list yet (the \"Suggest tasks\" sheet)."
     },
     {
      "name": "guideSuggestions",
      "kind": "function",
-     "line": 336,
+     "line": 339,
      "signature": "(project: Project, ticked: string[] = []): ProjectTask[]",
      "doc": "Open remaining-days guide items, including earlier preparation, not on the\nwedding's task list yet. Earlier due dates become today. Items already ticked in the guide (`ticked`,\nchecklist ids) are left out. Weddings and engagements only."
     },
     {
      "name": "buildTimeline",
      "kind": "function",
-     "line": 362,
+     "line": 365,
      "signature": "(project: Project, opts: { internal?: boolean } = {}): TimelineEntry[]",
      "doc": "Customer-facing timeline built from live project data plus any manual\nentries (meetings, milestones) stored on the project."
     },
     {
      "name": "NextAction",
      "kind": "interface",
-     "line": 385,
+     "line": 388,
      "signature": "",
      "doc": "",
      "members": [
@@ -15578,79 +15578,79 @@
     {
      "name": "nextBestAction",
      "kind": "function",
-     "line": 396,
+     "line": 399,
      "signature": "(project: Project, quotes: Quotation[]): NextAction",
      "doc": ""
     },
     {
      "name": "missingServices",
      "kind": "function",
-     "line": 411,
+     "line": 414,
      "signature": "(project: Project): string[]",
      "doc": "Services couples usually need for their functions but haven't requested."
     },
     {
      "name": "planningProgress",
      "kind": "function",
-     "line": 417,
+     "line": 421,
      "signature": "(project: Project)",
-     "doc": ""
+     "doc": "How far planning has come: confirmed services, finished shared tasks, payments, and a weighted overall share (50/30/20)."
     },
     {
      "name": "savingTips",
      "kind": "function",
-     "line": 429,
+     "line": 434,
      "signature": "(project: Project): string[]",
-     "doc": ""
+     "doc": "Money-saving suggestions for a project, from its season, guest count and requested services."
     },
     {
      "name": "invitationText",
      "kind": "function",
-     "line": 441,
+     "line": 447,
      "signature": "(project: Project, tone: 'traditional' | 'modern' | 'nepali' = 'traditional'): string",
-     "doc": ""
+     "doc": "Invitation wording for the main function in a traditional, modern or Nepali tone."
     },
     {
      "name": "enquiryText",
      "kind": "function",
-     "line": 452,
+     "line": 459,
      "signature": "(project: Project, serviceId: string): string",
-     "doc": ""
+     "doc": "A ready-to-send first message to a provider about a requested service, with dates, guests and budget."
     },
     {
      "name": "QUESTIONS_TO_ASK",
      "kind": "const",
-     "line": 459,
+     "line": 467,
      "signature": ": Record<string, string[]>",
-     "doc": ""
+     "doc": "Questions a couple should ask providers, by service id."
     },
     {
      "name": "questionsToAsk",
      "kind": "function",
-     "line": 468,
+     "line": 477,
      "signature": "(serviceId: string)",
-     "doc": ""
+     "doc": "The questions to ask for a service, or a generic set when the service has none."
     },
     {
      "name": "negotiationPoints",
      "kind": "function",
-     "line": 471,
+     "line": 481,
      "signature": "(quote: Quotation, marketMedian?: number): string[]",
-     "doc": ""
+     "doc": "Talking points for negotiating a quotation, including how far it sits above the market median."
     },
     {
      "name": "summarizeReviews",
      "kind": "function",
-     "line": 482,
+     "line": 493,
      "signature": "(reviews: { rating: number; text: string }[]): { average: number; highlights: string[]; concerns: string[] }",
-     "doc": ""
+     "doc": "Average rating plus highlights and concerns picked from review text by keyword."
     },
     {
      "name": "guestBandLabel",
      "kind": "function",
-     "line": 499,
+     "line": 511,
      "signature": "(guests: number)",
-     "doc": ""
+     "doc": "The guest-count band id (`GUEST_BANDS`) a headcount falls in."
     }
    ]
   },
@@ -29049,35 +29049,35 @@
     {
      "name": "Gateway",
      "kind": "type",
-     "line": 18,
+     "line": 19,
      "signature": "= 'khalti' | 'esewa'",
-     "doc": ""
+     "doc": "The online gateways whose payments are verified server side."
     },
     {
      "name": "Outcome",
      "kind": "type",
-     "line": 19,
+     "line": 21,
      "signature": "= 'COMPLETED' | 'PENDING' | 'FAILED' | 'CANCELLED' | 'EXPIRED'",
-     "doc": ""
+     "doc": "What a gateway lookup says happened to a payment attempt."
     },
     {
      "name": "isGateway",
      "kind": "function",
-     "line": 21,
+     "line": 24,
      "signature": "(x: unknown): x is Gateway",
-     "doc": ""
+     "doc": "Type guard: is the value a supported gateway name?"
     },
     {
      "name": "SQL_METHOD",
      "kind": "const",
-     "line": 24,
+     "line": 27,
      "signature": ": Record<Gateway, 'KHALTI' | 'ESEWA'>",
      "doc": "The SQL payment_method for each gateway."
     },
     {
      "name": "Intent",
      "kind": "interface",
-     "line": 27,
+     "line": 30,
      "signature": "",
      "doc": "What rpc_begin_payment returns.",
      "members": [
@@ -29116,9 +29116,9 @@
     {
      "name": "KhaltiConfig",
      "kind": "interface",
-     "line": 35,
+     "line": 39,
      "signature": "",
-     "doc": "",
+     "doc": "Khalti secret key and API base URL.",
      "members": [
       {
        "name": "secretKey",
@@ -29137,9 +29137,9 @@
     {
      "name": "EsewaConfig",
      "kind": "interface",
-     "line": 40,
+     "line": 45,
      "signature": "",
-     "doc": "",
+     "doc": "eSewa product code, signing secret and form and status URLs.",
      "members": [
       {
        "name": "productCode",
@@ -29170,58 +29170,58 @@
     {
      "name": "KHALTI_SANDBOX",
      "kind": "const",
-     "line": 47,
+     "line": 53,
      "signature": "= 'https://dev.khalti.com/api/v2'",
-     "doc": ""
+     "doc": "Khalti test API base URL."
     },
     {
      "name": "ESEWA_SANDBOX",
      "kind": "const",
-     "line": 48,
+     "line": 55,
      "signature": "= { … }",
-     "doc": ""
+     "doc": "eSewa test credentials and URLs."
     },
     {
      "name": "ESEWA_LIVE",
      "kind": "const",
-     "line": 49,
+     "line": 57,
      "signature": "= { … }",
-     "doc": ""
+     "doc": "eSewa live form and status URLs (the product code and secret come from the environment)."
     },
     {
      "name": "rupeesString",
      "kind": "function",
-     "line": 54,
+     "line": 62,
      "signature": "(paisa: number)",
      "doc": "eSewa's rupee amount: \"42375\" or \"42375.5\" — the exact string that is signed."
     },
     {
      "name": "toPaisa",
      "kind": "function",
-     "line": 60,
+     "line": 68,
      "signature": "(rupees: unknown)",
      "doc": "A gateway's rupee amount (number or string) back to paisa."
     },
     {
      "name": "khaltiInitiateBody",
      "kind": "function",
-     "line": 70,
+     "line": 79,
      "signature": "(intent: Intent, returnUrl: string, websiteUrl: string)",
-     "doc": ""
+     "doc": "The JSON body that starts a Khalti payment for an intent."
     },
     {
      "name": "khaltiOutcome",
      "kind": "function",
-     "line": 84,
+     "line": 93,
      "signature": "(status: unknown): Outcome",
      "doc": "Khalti lookup status → our outcome. Only \"Completed\" is money."
     },
     {
      "name": "Lookup",
      "kind": "interface",
-     "line": 100,
+     "line": 110,
      "signature": "",
-     "doc": "",
+     "doc": "A gateway lookup result: outcome, amount in paisa and gateway references.",
      "members": [
       {
        "name": "outcome",
@@ -29258,37 +29258,37 @@
     {
      "name": "khaltiLookup",
      "kind": "function",
-     "line": 109,
+     "line": 120,
      "signature": "(cfg: KhaltiConfig, pidx: string, fetchImpl: typeof fetch = fetch): Promise<Lookup>",
-     "doc": ""
+     "doc": "Asks Khalti's lookup API what happened to a payment (pidx)."
     },
     {
      "name": "hmacBase64",
      "kind": "function",
-     "line": 130,
+     "line": 141,
      "signature": "(message: string, secret: string): Promise<string>",
      "doc": "HMAC-SHA256, base64 (Web Crypto: Deno and Node)."
     },
     {
      "name": "esewaMessage",
      "kind": "function",
-     "line": 137,
+     "line": 148,
      "signature": "(fields: Record<string, unknown>, names: string)",
      "doc": "eSewa signs `name=value` pairs of the signed fields, in order, joined by commas."
     },
     {
      "name": "esewaForm",
      "kind": "function",
-     "line": 143,
+     "line": 155,
      "signature": "(cfg: EsewaConfig, intent: Intent, successUrl: string, failureUrl: string)",
-     "doc": ""
+     "doc": "The signed form fields and action URL that start an eSewa payment for an intent."
     },
     {
      "name": "EsewaCallback",
      "kind": "interface",
-     "line": 161,
+     "line": 174,
      "signature": "",
-     "doc": "",
+     "doc": "The fields eSewa returns on the success URL.",
      "members": [
       {
        "name": "transaction_code",
@@ -29337,49 +29337,49 @@
     {
      "name": "esewaDecode",
      "kind": "function",
-     "line": 172,
+     "line": 185,
      "signature": "(data: string, secretKey: string): Promise<{ body: EsewaCallback; valid: boolean } | null>",
      "doc": "Decodes the `data` eSewa appends to the success URL; `valid` says whether its signature is ours."
     },
     {
      "name": "esewaOutcome",
      "kind": "function",
-     "line": 184,
+     "line": 197,
      "signature": "(status: unknown, expired: boolean): Outcome",
      "doc": "eSewa status → our outcome. NOT_FOUND means the couple never finished (or eSewa hasn't caught up yet)."
     },
     {
      "name": "esewaLookup",
      "kind": "function",
-     "line": 200,
+     "line": 214,
      "signature": "(cfg: EsewaConfig, orderRef: string, paisa: number, expired: boolean, fetchImpl: typeof fetch = fetch): Promise<Lookup>",
-     "doc": ""
+     "doc": "Asks eSewa's status API about a transaction; throws if it answers for another one."
     },
     {
      "name": "safeReturnTo",
      "kind": "function",
-     "line": 216,
+     "line": 230,
      "signature": "(url: unknown, appUrl: string, extraHosts: string[] = []): string | null",
      "doc": "Only our own app and web addresses: the app's scheme, Expo Go during\ndevelopment, the web app, localhost, and hosts listed in\nPAYMENT_RETURN_HOSTS. Anything else would make payment-verify an open redirect."
     },
     {
      "name": "withResult",
      "kind": "function",
-     "line": 232,
+     "line": 246,
      "signature": "(returnTo: string, params: Record<string, string | undefined>)",
      "doc": "The return address with the result added to its query."
     },
     {
      "name": "parseVerifyPath",
      "kind": "function",
-     "line": 243,
+     "line": 257,
      "signature": "(pathname: string): { gateway: Gateway; intent: string; failure: boolean } | null",
      "doc": "payment-verify/<gateway>/<intent>[/failure] from the request path."
     },
     {
      "name": "esewaDataParam",
      "kind": "function",
-     "line": 252,
+     "line": 266,
      "signature": "(rawUrl: string)",
      "doc": "eSewa appends `?data=…` to the success URL even when it already has a query,\nso the value is found wherever it is."
     }
