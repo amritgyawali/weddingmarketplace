@@ -1761,17 +1761,17 @@ Typical total cost range for a service in NPR.
 
 ### `estimateTotal`
 
-*function* · [src/services/planner.ts:85](../../../src/services/planner.ts#L85)
+*function* · [src/services/planner.ts:86](../../../src/services/planner.ts#L86)
 
 ```ts
 estimateTotal(serviceIds: string[], guests: number, events = 1): [number, number]
 ```
 
-_No JSDoc yet._
+Sums the low and high market estimates of several services for a guest count and number of functions.
 
 ### `allocateBudget`
 
-*function* · [src/services/planner.ts:99](../../../src/services/planner.ts#L99)
+*function* · [src/services/planner.ts:100](../../../src/services/planner.ts#L100)
 
 ```ts
 allocateBudget(total: number, serviceIds: string[], guests: number, events = 1): Record<string, number>
@@ -1782,7 +1782,7 @@ per-guest services (catering) never fall below their minimum feasible cost.
 
 ### `perUnitBudget`
 
-*function* · [src/services/planner.ts:116](../../../src/services/planner.ts#L116)
+*function* · [src/services/planner.ts:117](../../../src/services/planner.ts#L117)
 
 ```ts
 perUnitBudget(serviceId: string, total: number, guests: number, events = 1): [number, number]
@@ -1792,27 +1792,27 @@ Convert a total allocation into the service's own unit (per plate etc.).
 
 ### `runSheetFor`
 
-*function* · [src/services/planner.ts:126](../../../src/services/planner.ts#L126)
+*function* · [src/services/planner.ts:128](../../../src/services/planner.ts#L128)
 
 ```ts
 runSheetFor(type: EventType): RunItem[]
 ```
 
-_No JSDoc yet._
+The default pending run-sheet items for a function type.
 
 ### `buildEvents`
 
-*function* · [src/services/planner.ts:130](../../../src/services/planner.ts#L130)
+*function* · [src/services/planner.ts:133](../../../src/services/planner.ts#L133)
 
 ```ts
 buildEvents(input: PlanInput): ProjectEvent[]
 ```
 
-_No JSDoc yet._
+Turns the plan input into project functions, with provisional dates around the main event when none were confirmed.
 
 ### `buildRequirements`
 
-*function* · [src/services/planner.ts:155](../../../src/services/planner.ts#L155)
+*function* · [src/services/planner.ts:158](../../../src/services/planner.ts#L158)
 
 ```ts
 buildRequirements(input: PlanInput, events: ProjectEvent[]): Requirement[]
@@ -1822,7 +1822,7 @@ _No JSDoc yet._
 
 ### `RENAMED_TASK_TITLES`
 
-*const* · [src/services/planner.ts:280](../../../src/services/planner.ts#L280)
+*const* · [src/services/planner.ts:283](../../../src/services/planner.ts#L283)
 
 ```ts
 RENAMED_TASK_TITLES: Record<string, string>
@@ -1832,7 +1832,7 @@ Checklist titles reworded since they were first saved on plans: old title → cu
 
 ### `taskTitleKey`
 
-*function* · [src/services/planner.ts:288](../../../src/services/planner.ts#L288)
+*function* · [src/services/planner.ts:291](../../../src/services/planner.ts#L291)
 
 ```ts
 taskTitleKey(title: string)
@@ -1842,7 +1842,7 @@ A task title in its current wording, so a plan saved with an older title isn't o
 
 ### `WEDDING_ONLY_TASKS`
 
-*const* · [src/services/planner.ts:291](../../../src/services/planner.ts#L291)
+*const* · [src/services/planner.ts:294](../../../src/services/planner.ts#L294)
 
 ```ts
 WEDDING_ONLY_TASKS= new Set( TASK_TEMPLATES.map((t) => t.title) .filter((title) => !CELEBRATION_TEMPLATES.som…
@@ -1852,7 +1852,7 @@ Titles that only make sense for a wedding; older non-wedding plans drop them (st
 
 ### `generateTasks`
 
-*function* · [src/services/planner.ts:298](../../../src/services/planner.ts#L298)
+*function* · [src/services/planner.ts:301](../../../src/services/planner.ts#L301)
 
 ```ts
 generateTasks(mainDate: string, services: string[], customerName: string, coordinatorName = 'Your coordinator', occasion = 'wedding'): ProjectTask[]
@@ -1862,7 +1862,7 @@ Personalised checklist for the occasion; overdue templates are compressed into t
 
 ### `suggestedTasks`
 
-*function* · [src/services/planner.ts:326](../../../src/services/planner.ts#L326)
+*function* · [src/services/planner.ts:329](../../../src/services/planner.ts#L329)
 
 ```ts
 suggestedTasks(project: Project): ProjectTask[]
@@ -1872,7 +1872,7 @@ Checklist tasks for the project's date and requested services that aren't on its
 
 ### `guideSuggestions`
 
-*function* · [src/services/planner.ts:336](../../../src/services/planner.ts#L336)
+*function* · [src/services/planner.ts:339](../../../src/services/planner.ts#L339)
 
 ```ts
 guideSuggestions(project: Project, ticked: string[] = []): ProjectTask[]
@@ -1884,7 +1884,7 @@ checklist ids) are left out. Weddings and engagements only.
 
 ### `buildTimeline`
 
-*function* · [src/services/planner.ts:362](../../../src/services/planner.ts#L362)
+*function* · [src/services/planner.ts:365](../../../src/services/planner.ts#L365)
 
 ```ts
 buildTimeline(project: Project, opts: { internal?: boolean } = {}): TimelineEntry[]
@@ -1895,7 +1895,7 @@ entries (meetings, milestones) stored on the project.
 
 ### `NextAction`
 
-*interface* · [src/services/planner.ts:385](../../../src/services/planner.ts#L385)
+*interface* · [src/services/planner.ts:388](../../../src/services/planner.ts#L388)
 
 _No JSDoc yet._
 
@@ -1910,7 +1910,7 @@ _No JSDoc yet._
 
 ### `nextBestAction`
 
-*function* · [src/services/planner.ts:396](../../../src/services/planner.ts#L396)
+*function* · [src/services/planner.ts:399](../../../src/services/planner.ts#L399)
 
 ```ts
 nextBestAction(project: Project, quotes: Quotation[]): NextAction
@@ -1920,7 +1920,7 @@ _No JSDoc yet._
 
 ### `missingServices`
 
-*function* · [src/services/planner.ts:411](../../../src/services/planner.ts#L411)
+*function* · [src/services/planner.ts:414](../../../src/services/planner.ts#L414)
 
 ```ts
 missingServices(project: Project): string[]
@@ -1930,93 +1930,93 @@ Services couples usually need for their functions but haven't requested.
 
 ### `planningProgress`
 
-*function* · [src/services/planner.ts:417](../../../src/services/planner.ts#L417)
+*function* · [src/services/planner.ts:421](../../../src/services/planner.ts#L421)
 
 ```ts
 planningProgress(project: Project)
 ```
 
-_No JSDoc yet._
+How far planning has come: confirmed services, finished shared tasks, payments, and a weighted overall share (50/30/20).
 
 ### `savingTips`
 
-*function* · [src/services/planner.ts:429](../../../src/services/planner.ts#L429)
+*function* · [src/services/planner.ts:434](../../../src/services/planner.ts#L434)
 
 ```ts
 savingTips(project: Project): string[]
 ```
 
-_No JSDoc yet._
+Money-saving suggestions for a project, from its season, guest count and requested services.
 
 ### `invitationText`
 
-*function* · [src/services/planner.ts:441](../../../src/services/planner.ts#L441)
+*function* · [src/services/planner.ts:447](../../../src/services/planner.ts#L447)
 
 ```ts
 invitationText(project: Project, tone: 'traditional' | 'modern' | 'nepali' = 'traditional'): string
 ```
 
-_No JSDoc yet._
+Invitation wording for the main function in a traditional, modern or Nepali tone.
 
 ### `enquiryText`
 
-*function* · [src/services/planner.ts:452](../../../src/services/planner.ts#L452)
+*function* · [src/services/planner.ts:459](../../../src/services/planner.ts#L459)
 
 ```ts
 enquiryText(project: Project, serviceId: string): string
 ```
 
-_No JSDoc yet._
+A ready-to-send first message to a provider about a requested service, with dates, guests and budget.
 
 ### `QUESTIONS_TO_ASK`
 
-*const* · [src/services/planner.ts:459](../../../src/services/planner.ts#L459)
+*const* · [src/services/planner.ts:467](../../../src/services/planner.ts#L467)
 
 ```ts
 QUESTIONS_TO_ASK: Record<string, string[]>
 ```
 
-_No JSDoc yet._
+Questions a couple should ask providers, by service id.
 
 ### `questionsToAsk`
 
-*function* · [src/services/planner.ts:468](../../../src/services/planner.ts#L468)
+*function* · [src/services/planner.ts:477](../../../src/services/planner.ts#L477)
 
 ```ts
 questionsToAsk(serviceId: string)
 ```
 
-_No JSDoc yet._
+The questions to ask for a service, or a generic set when the service has none.
 
 ### `negotiationPoints`
 
-*function* · [src/services/planner.ts:471](../../../src/services/planner.ts#L471)
+*function* · [src/services/planner.ts:481](../../../src/services/planner.ts#L481)
 
 ```ts
 negotiationPoints(quote: Quotation, marketMedian?: number): string[]
 ```
 
-_No JSDoc yet._
+Talking points for negotiating a quotation, including how far it sits above the market median.
 
 ### `summarizeReviews`
 
-*function* · [src/services/planner.ts:482](../../../src/services/planner.ts#L482)
+*function* · [src/services/planner.ts:493](../../../src/services/planner.ts#L493)
 
 ```ts
 summarizeReviews(reviews: { rating: number; text: string }[]): { average: number; highlights: string[]; concerns: string[] }
 ```
 
-_No JSDoc yet._
+Average rating plus highlights and concerns picked from review text by keyword.
 
 ### `guestBandLabel`
 
-*function* · [src/services/planner.ts:499](../../../src/services/planner.ts#L499)
+*function* · [src/services/planner.ts:511](../../../src/services/planner.ts#L511)
 
 ```ts
 guestBandLabel(guests: number)
 ```
 
-_No JSDoc yet._
+The guest-count band id (`GUEST_BANDS`) a headcount falls in.
 
 ## pricing.ts
 

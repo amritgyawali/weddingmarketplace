@@ -30,173 +30,173 @@ Source: [src/hooks/queries.ts](../../../src/hooks/queries.ts)
 
 ### `queryKeys`
 
-*const* · [src/hooks/queries.ts:6](../../../src/hooks/queries.ts#L6)
+*const* · [src/hooks/queries.ts:7](../../../src/hooks/queries.ts#L7)
 
 ```ts
 queryKeys= { … }
 ```
 
-_No JSDoc yet._
+React Query cache keys for every catalogue read, so queries and invalidations share one shape.
 
 ### `useVenues`
 
-*hook* · [src/hooks/queries.ts:24](../../../src/hooks/queries.ts#L24)
+*hook* · [src/hooks/queries.ts:26](../../../src/hooks/queries.ts#L26)
 
 ```ts
 useVenues(q: VenueQuery)
 ```
 
-_No JSDoc yet._
+Venue search results for a filter set; keeps the previous page while a new filter loads.
 
 ### `useVenue`
 
-*hook* · [src/hooks/queries.ts:27](../../../src/hooks/queries.ts#L27)
+*hook* · [src/hooks/queries.ts:30](../../../src/hooks/queries.ts#L30)
 
 ```ts
 useVenue(id: string)
 ```
 
-_No JSDoc yet._
+One venue by id; waits until an id is given.
 
 ### `useSimilarVenues`
 
-*hook* · [src/hooks/queries.ts:30](../../../src/hooks/queries.ts#L30)
+*hook* · [src/hooks/queries.ts:34](../../../src/hooks/queries.ts#L34)
 
 ```ts
 useSimilarVenues(id: string)
 ```
 
-_No JSDoc yet._
+Venues similar to the given one; waits until that venue has loaded.
 
 ### `useCollections`
 
-*hook* · [src/hooks/queries.ts:39](../../../src/hooks/queries.ts#L39)
+*hook* · [src/hooks/queries.ts:44](../../../src/hooks/queries.ts#L44)
 
 ```ts
 useCollections(city: string)
 ```
 
-_No JSDoc yet._
+The curated venue collections for a city.
 
 ### `useVendors`
 
-*hook* · [src/hooks/queries.ts:42](../../../src/hooks/queries.ts#L42)
+*hook* · [src/hooks/queries.ts:48](../../../src/hooks/queries.ts#L48)
 
 ```ts
 useVendors(p: Parameters<typeof api.getVendors>[0])
 ```
 
-_No JSDoc yet._
+Vendor listings for a category/city filter; keeps the previous results while loading.
 
 ### `useVendor`
 
-*hook* · [src/hooks/queries.ts:45](../../../src/hooks/queries.ts#L45)
+*hook* · [src/hooks/queries.ts:52](../../../src/hooks/queries.ts#L52)
 
 ```ts
 useVendor(id: string)
 ```
 
-_No JSDoc yet._
+One vendor by id; waits until an id is given.
 
 ### `useFeaturedVendors`
 
-*hook* · [src/hooks/queries.ts:48](../../../src/hooks/queries.ts#L48)
+*hook* · [src/hooks/queries.ts:56](../../../src/hooks/queries.ts#L56)
 
 ```ts
 useFeaturedVendors(city: string, categoryId: string)
 ```
 
-_No JSDoc yet._
+Featured vendors of a category in a city; waits until both are set.
 
 ### `useIdeas`
 
-*hook* · [src/hooks/queries.ts:55](../../../src/hooks/queries.ts#L55)
+*hook* · [src/hooks/queries.ts:64](../../../src/hooks/queries.ts#L64)
 
 ```ts
 useIdeas(p: { query?: string; category?: IdeaCategory | null })
 ```
 
-_No JSDoc yet._
+Inspiration ideas filtered by search text and category.
 
 ### `useIdea`
 
-*hook* · [src/hooks/queries.ts:58](../../../src/hooks/queries.ts#L58)
+*hook* · [src/hooks/queries.ts:68](../../../src/hooks/queries.ts#L68)
 
 ```ts
 useIdea(id: string)
 ```
 
-_No JSDoc yet._
+One inspiration idea by id.
 
 ### `useStories`
 
-*hook* · [src/hooks/queries.ts:61](../../../src/hooks/queries.ts#L61)
+*hook* · [src/hooks/queries.ts:72](../../../src/hooks/queries.ts#L72)
 
 ```ts
 useStories()
 ```
 
-_No JSDoc yet._
+The editorial stories list.
 
 ### `useStory`
 
-*hook* · [src/hooks/queries.ts:63](../../../src/hooks/queries.ts#L63)
+*hook* · [src/hooks/queries.ts:75](../../../src/hooks/queries.ts#L75)
 
 ```ts
 useStory(id: string)
 ```
 
-_No JSDoc yet._
+One editorial story by id.
 
 ### `useRealWeddings`
 
-*hook* · [src/hooks/queries.ts:66](../../../src/hooks/queries.ts#L66)
+*hook* · [src/hooks/queries.ts:79](../../../src/hooks/queries.ts#L79)
 
 ```ts
 useRealWeddings()
 ```
 
-_No JSDoc yet._
+The real weddings gallery.
 
 ### `useRealWedding`
 
-*hook* · [src/hooks/queries.ts:68](../../../src/hooks/queries.ts#L68)
+*hook* · [src/hooks/queries.ts:82](../../../src/hooks/queries.ts#L82)
 
 ```ts
 useRealWedding(id: string)
 ```
 
-_No JSDoc yet._
+One real wedding by id.
 
 ### `useSearch`
 
-*hook* · [src/hooks/queries.ts:71](../../../src/hooks/queries.ts#L71)
+*hook* · [src/hooks/queries.ts:86](../../../src/hooks/queries.ts#L86)
 
 ```ts
 useSearch(q: string, city: string)
 ```
 
-_No JSDoc yet._
+Marketplace search across venues, vendors and ideas; runs once the text has two or more characters.
 
 ### `useShortlistedVenues`
 
-*hook* · [src/hooks/queries.ts:79](../../../src/hooks/queries.ts#L79)
+*hook* · [src/hooks/queries.ts:95](../../../src/hooks/queries.ts#L95)
 
 ```ts
 useShortlistedVenues(ids: string[])
 ```
 
-_No JSDoc yet._
+The venues behind a list of shortlisted ids.
 
 ### `useShortlistedVendors`
 
-*hook* · [src/hooks/queries.ts:86](../../../src/hooks/queries.ts#L86)
+*hook* · [src/hooks/queries.ts:103](../../../src/hooks/queries.ts#L103)
 
 ```ts
 useShortlistedVendors(ids: string[])
 ```
 
-_No JSDoc yet._
+The vendors behind a list of shortlisted ids.
 
 ## useBugReports.ts
 

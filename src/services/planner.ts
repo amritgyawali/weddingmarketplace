@@ -82,6 +82,7 @@ export function estimateRange(serviceId: string, guests: number, events = 1): [n
   return [Math.round(lo * mult), Math.round((lo + (hi - lo) * 0.45) * mult)];
 }
 
+/** Sums the low and high market estimates of several services for a guest count and number of functions. */
 export function estimateTotal(serviceIds: string[], guests: number, events = 1): [number, number] {
   return serviceIds.reduce<[number, number]>(
     (acc, id) => {
@@ -123,10 +124,12 @@ export function perUnitBudget(serviceId: string, total: number, guests: number, 
 }
 
 // Project generation
+/** The default pending run-sheet items for a function type. */
 export function runSheetFor(type: EventType): RunItem[] {
   return (EVENT_TYPE_BY_ID[type]?.runSheet ?? []).map(([time, title, owner], i) => ({ id: uid(`ri${i}`), time, title, owner, status: 'pending' }));
 }
 
+/** Turns the plan input into project functions, with provisional dates around the main event when none were confirmed. */
 export function buildEvents(input: PlanInput): ProjectEvent[] {
   const main = input.eventTypes[0] ?? 'WEDDING';
   const mainDate = input.dates[main] ?? null;
@@ -414,6 +417,7 @@ export function missingServices(project: Project): string[] {
   return [...suggested].filter((s) => !requested.has(s));
 }
 
+/** How far planning has come: confirmed services, finished shared tasks, payments, and a weighted overall share (50/30/20). */
 export function planningProgress(project: Project) {
   const reqs = project.requirements.filter((r) => r.status !== 'CANCELLED');
   const confirmed = reqs.filter((r) => r.status === 'CONFIRMED').length;
@@ -426,6 +430,7 @@ export function planningProgress(project: Project) {
   return { services: { confirmed, total: reqs.length }, tasks: { done: doneTasks, total: tasks.length }, pay, overall: services * 0.5 + taskShare * 0.3 + paid * 0.2 };
 }
 
+/** Money-saving suggestions for a project, from its season, guest count and requested services. */
 export function savingTips(project: Project): string[] {
   const tips: string[] = [];
   if (isPeakSeason(project.weddingDate)) tips.push('Your date is in peak season (Mangsir/Magh/Falgun/Baisakh). Weekday functions can be 15–25% cheaper.');
@@ -438,6 +443,7 @@ export function savingTips(project: Project): string[] {
 }
 
 // Text generation
+/** Invitation wording for the main function in a traditional, modern or Nepali tone. */
 export function invitationText(project: Project, tone: 'traditional' | 'modern' | 'nepali' = 'traditional'): string {
   const names = project.partnerName ? `${project.customerName.split(' ')[0]} & ${project.partnerName.split(' ')[0]}` : project.title;
   const main = project.events.find((e) => e.type === project.eventType) ?? project.events[0];
@@ -449,6 +455,7 @@ export function invitationText(project: Project, tone: 'traditional' | 'modern' 
   return `With the blessings of our elders, we cordially invite you and your family to the auspicious wedding ceremony of\n\n${names}\n\non ${when} at ${where}.\n\nYour presence and blessings will make the occasion complete.`;
 }
 
+/** A ready-to-send first message to a provider about a requested service, with dates, guests and budget. */
 export function enquiryText(project: Project, serviceId: string): string {
   const req = project.requirements.find((r) => r.serviceId === serviceId);
   const dates = project.events.filter((e) => !req || req.eventIds.includes(e.id)).map((e) => `${e.name} ${e.date ? formatShortDate(e.date) : '(date TBC)'}`);
@@ -456,6 +463,7 @@ export function enquiryText(project: Project, serviceId: string): string {
   return `Namaste! We're planning our ${project.eventType === 'WEDDING' ? 'wedding' : 'event'} in ${project.city} for about ${project.guests} guests (${dates.join(', ')}). We're looking for ${serviceName(serviceId).toLowerCase()}${req?.styles.length ? ` in a ${req.styles.join('/').toLowerCase()} style` : ''}.${budget} Could you share availability, packages and what's included? Thank you!`;
 }
 
+/** Questions a couple should ask providers, by service id. */
 export const QUESTIONS_TO_ASK: Record<string, string[]> = {
   venue: ['Is the date free for all our functions?', 'What is included in the rental (chairs, stage, generator)?', 'Can we bring outside caterers/decorators?', 'Parking capacity for the janti?', 'Cancellation and date-change policy?'],
   catering: ['Minimum plate guarantee?', 'Can we do a tasting?', 'Is service staff included per 50 guests?', 'Are VAT and service charge included?', 'How do you handle leftovers?'],
@@ -465,9 +473,11 @@ export const QUESTIONS_TO_ASK: Record<string, string[]> = {
   makeup: ['Is a trial included?', 'Which brands do you use?', 'How long does the bridal look take?', 'Do you travel to the venue?'],
 };
 
+/** The questions to ask for a service, or a generic set when the service has none. */
 export const questionsToAsk = (serviceId: string) =>
   QUESTIONS_TO_ASK[serviceId] ?? ['What is included in your packages?', 'Are you available on our dates?', 'What are the payment terms?', 'What is your cancellation policy?'];
 
+/** Talking points for negotiating a quotation, including how far it sits above the market median. */
 export function negotiationPoints(quote: Quotation, marketMedian?: number): string[] {
   const pts: string[] = [];
   const total = quote.items.reduce((s, i) => s + i.qty * i.rate, 0);
@@ -479,6 +489,7 @@ export function negotiationPoints(quote: Quotation, marketMedian?: number): stri
   return pts;
 }
 
+/** Average rating plus highlights and concerns picked from review text by keyword. */
 export function summarizeReviews(reviews: { rating: number; text: string }[]): { average: number; highlights: string[]; concerns: string[] } {
   if (!reviews.length) return { average: 0, highlights: [], concerns: [] };
   const average = Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10;
@@ -496,4 +507,5 @@ export function summarizeReviews(reviews: { rating: number; text: string }[]): {
   return { average, highlights, concerns };
 }
 
+/** The guest-count band id (`GUEST_BANDS`) a headcount falls in. */
 export const guestBandLabel = (guests: number) => bandFor(guests);
