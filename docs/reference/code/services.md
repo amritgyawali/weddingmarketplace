@@ -773,17 +773,17 @@ PDFs (via expo-print). Works on iOS/Android (share sheet) and web (download).
 
 ### `shareText`
 
-*function* · [src/services/exporters.ts:24](../../../src/services/exporters.ts#L24)
+*function* · [src/services/exporters.ts:25](../../../src/services/exporters.ts#L25)
 
 ```ts
 shareText(content: string, fileName: string, mime: string)
 ```
 
-_No JSDoc yet._
+Writes text to a file and opens the share sheet (a download on web); toasts if it cannot.
 
 ### `sharePdf`
 
-*function* · [src/services/exporters.ts:38](../../../src/services/exporters.ts#L38)
+*function* · [src/services/exporters.ts:39](../../../src/services/exporters.ts#L39)
 
 ```ts
 sharePdf(html: string, fileName: string)
@@ -793,9 +793,9 @@ Render HTML to a PDF and open the share sheet (print dialog on web).
 
 ### `CalendarItem`
 
-*interface* · [src/services/exporters.ts:52](../../../src/services/exporters.ts#L52)
+*interface* · [src/services/exporters.ts:54](../../../src/services/exporters.ts#L54)
 
-_No JSDoc yet._
+One calendar entry: all-day when `time` is missing, else `durationHours` (default 3) from the start.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -808,17 +808,17 @@ _No JSDoc yet._
 
 ### `buildIcs`
 
-*function* · [src/services/exporters.ts:74](../../../src/services/exporters.ts#L74)
+*function* · [src/services/exporters.ts:77](../../../src/services/exporters.ts#L77)
 
 ```ts
 buildIcs(items: CalendarItem[], calName = 'Vivah wedding'): string
 ```
 
-_No JSDoc yet._
+Builds an iCalendar (.ics) file for the items, each with a one-day-before reminder, in Asia/Kathmandu time.
 
 ### `exportCalendar`
 
-*function* · [src/services/exporters.ts:91](../../../src/services/exporters.ts#L91)
+*function* · [src/services/exporters.ts:94](../../../src/services/exporters.ts#L94)
 
 ```ts
 exportCalendar(items: CalendarItem[], name = 'vivah-wedding')
@@ -828,47 +828,47 @@ Opens an import in Apple/Google Calendar via the system share sheet.
 
 ### `googleCalendarUrl`
 
-*function* · [src/services/exporters.ts:93](../../../src/services/exporters.ts#L93)
+*function* · [src/services/exporters.ts:97](../../../src/services/exporters.ts#L97)
 
 ```ts
 googleCalendarUrl(item: CalendarItem): string
 ```
 
-_No JSDoc yet._
+The Google Calendar "add event" link for one item.
 
 ### `addToGoogleCalendar`
 
-*function* · [src/services/exporters.ts:100](../../../src/services/exporters.ts#L100)
+*function* · [src/services/exporters.ts:105](../../../src/services/exporters.ts#L105)
 
 ```ts
 addToGoogleCalendar(item: CalendarItem)
 ```
 
-_No JSDoc yet._
+Opens the Google Calendar "add event" link for one item.
 
 ### `toCsv`
 
-*function* · [src/services/exporters.ts:108](../../../src/services/exporters.ts#L108)
+*function* · [src/services/exporters.ts:114](../../../src/services/exporters.ts#L114)
 
 ```ts
 toCsv(rows: Record<string, unknown>[])
 ```
 
-_No JSDoc yet._
+Turns rows into CSV text using the first row's keys as headers; empty for no rows.
 
 ### `exportCsv`
 
-*function* · [src/services/exporters.ts:114](../../../src/services/exporters.ts#L114)
+*function* · [src/services/exporters.ts:121](../../../src/services/exporters.ts#L121)
 
 ```ts
 exportCsv(rows: Record<string, unknown>[], name: string)
 ```
 
-_No JSDoc yet._
+Shares the rows as a `<name>.csv` file.
 
 ### `parseCsv`
 
-*function* · [src/services/exporters.ts:117](../../../src/services/exporters.ts#L117)
+*function* · [src/services/exporters.ts:124](../../../src/services/exporters.ts#L124)
 
 ```ts
 parseCsv(text: string): Record<string, string>[]
@@ -878,7 +878,7 @@ Minimal RFC-4180 parser (quoted cells, escaped quotes, CRLF).
 
 ### `pickCsv`
 
-*function* · [src/services/exporters.ts:153](../../../src/services/exporters.ts#L153)
+*function* · [src/services/exporters.ts:160](../../../src/services/exporters.ts#L160)
 
 ```ts
 pickCsv(): Promise<Record<string, string>[] | null>
@@ -909,9 +909,9 @@ Value at quantile `q` (0–1) of an ascending list, linearly interpolated.
 
 ### `HealthInput`
 
-*interface* · [src/services/insights.ts:27](../../../src/services/insights.ts#L27)
+*interface* · [src/services/insights.ts:28](../../../src/services/insights.ts#L28)
 
-_No JSDoc yet._
+The counts a celebration's health score is worked out from.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -927,9 +927,9 @@ _No JSDoc yet._
 
 ### `HealthPart`
 
-*interface* · [src/services/insights.ts:41](../../../src/services/insights.ts#L41)
+*interface* · [src/services/insights.ts:43](../../../src/services/insights.ts#L43)
 
-_No JSDoc yet._
+One weighted part of the health score, with its 0-1 value and a plain-words detail.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -941,17 +941,17 @@ _No JSDoc yet._
 
 ### `HealthPace`
 
-*type* · [src/services/insights.ts:50](../../../src/services/insights.ts#L50)
+*type* · [src/services/insights.ts:53](../../../src/services/insights.ts#L53)
 
 ```ts
 type HealthPace = 'ahead' | 'on_track' | 'behind' | 'done'
 ```
 
-_No JSDoc yet._
+Whether planning is ahead of, on track with, behind, or past the usual pace.
 
 ### `weddingHealth`
 
-*function* · [src/services/insights.ts:57](../../../src/services/insights.ts#L57)
+*function* · [src/services/insights.ts:60](../../../src/services/insights.ts#L60)
 
 ```ts
 weddingHealth(i: HealthInput)
@@ -963,9 +963,9 @@ is ahead of or behind where couples usually are with this many days to go
 
 ### `TurnoutRates`
 
-*interface* · [src/services/insights.ts:92](../../../src/services/insights.ts#L92)
+*interface* · [src/services/insights.ts:96](../../../src/services/insights.ts#L96)
 
-_No JSDoc yet._
+How many of the undecided guests usually come, and the buffer added on top.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -975,17 +975,17 @@ _No JSDoc yet._
 
 ### `DEFAULT_TURNOUT`
 
-*const* · [src/services/insights.ts:101](../../../src/services/insights.ts#L101)
+*const* · [src/services/insights.ts:106](../../../src/services/insights.ts#L106)
 
 ```ts
 DEFAULT_TURNOUT: TurnoutRates
 ```
 
-_No JSDoc yet._
+Usual turnout: half the maybes, 70% of no-replies, plus a 5% buffer.
 
 ### `guestHeads`
 
-*function* · [src/services/insights.ts:104](../../../src/services/insights.ts#L104)
+*function* · [src/services/insights.ts:109](../../../src/services/insights.ts#L109)
 
 ```ts
 guestHeads(g: Pick<Guest, 'plusOnes' | 'children'>)
@@ -995,9 +995,9 @@ Heads a guest brings: the RSVP count when given, else the guest, plus-ones and c
 
 ### `HeadcountRow`
 
-*interface* · [src/services/insights.ts:106](../../../src/services/insights.ts#L106)
+*interface* · [src/services/insights.ts:112](../../../src/services/insights.ts#L112)
 
-_No JSDoc yet._
+Attendance for one function: RSVP counts, floor, expected, ceiling and plates to order.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1017,7 +1017,7 @@ _No JSDoc yet._
 
 ### `headcountForecast`
 
-*function* · [src/services/insights.ts:129](../../../src/services/insights.ts#L129)
+*function* · [src/services/insights.ts:135](../../../src/services/insights.ts#L135)
 
 ```ts
 headcountForecast(guests: Guest[], events: Pick<ProjectEvent, 'id' | 'name' | 'date' | 'guests'>[], rates: TurnoutRates = DEFAULT_TURNOUT): HeadcountRow[]
@@ -1028,17 +1028,17 @@ maybe and no reply at the usual turnout, declines not at all.
 
 ### `PriceVerdict`
 
-*type* · [src/services/insights.ts:167](../../../src/services/insights.ts#L167)
+*type* · [src/services/insights.ts:174](../../../src/services/insights.ts#L174)
 
 ```ts
 type PriceVerdict = 'good' | 'fair' | 'high' | 'very_high'
 ```
 
-_No JSDoc yet._
+How a quoted price compares with the market.
 
 ### `priceCheck`
 
-*function* · [src/services/insights.ts:174](../../../src/services/insights.ts#L174)
+*function* · [src/services/insights.ts:181](../../../src/services/insights.ts#L181)
 
 ```ts
 priceCheck(price: number, market: number[], range: [number, number])
@@ -1050,7 +1050,7 @@ there are too few of them.
 
 ### `REGISTRATION_DAYS`
 
-*const* · [src/services/insights.ts:189](../../../src/services/insights.ts#L189)
+*const* · [src/services/insights.ts:196](../../../src/services/insights.ts#L196)
 
 ```ts
 REGISTRATION_DAYS= 35
@@ -1060,7 +1060,7 @@ Days after the wedding within which a marriage is registered without a late fee.
 
 ### `registrationDeadline`
 
-*function* · [src/services/insights.ts:192](../../../src/services/insights.ts#L192)
+*function* · [src/services/insights.ts:199](../../../src/services/insights.ts#L199)
 
 ```ts
 registrationDeadline(weddingIso: string)
@@ -1070,7 +1070,7 @@ The last day to register without a late fee, and how many days are left.
 
 ### `tallyVotes`
 
-*function* · [src/services/insights.ts:200](../../../src/services/insights.ts#L200)
+*function* · [src/services/insights.ts:207](../../../src/services/insights.ts#L207)
 
 ```ts
 tallyVotes(options: string[], fields: Record<string, string | number | boolean> | undefined)
@@ -1080,7 +1080,7 @@ Votes per option and the leader(s), from `vote:<voterId>` → option index field
 
 ### `parseOptions`
 
-*function* · [src/services/insights.ts:213](../../../src/services/insights.ts#L213)
+*function* · [src/services/insights.ts:220](../../../src/services/insights.ts#L220)
 
 ```ts
 parseOptions(text: string)
@@ -1090,9 +1090,9 @@ Options typed one per line (or separated by commas), trimmed, de-duplicated, at 
 
 ### `LeadLike`
 
-*interface* · [src/services/insights.ts:217](../../../src/services/insights.ts#L217)
+*interface* · [src/services/insights.ts:225](../../../src/services/insights.ts#L225)
 
-_No JSDoc yet._
+The enquiry fields lead scoring reads.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1108,9 +1108,9 @@ _No JSDoc yet._
 
 ### `LeadScoreContext`
 
-*interface* · [src/services/insights.ts:229](../../../src/services/insights.ts#L229)
+*interface* · [src/services/insights.ts:238](../../../src/services/insights.ts#L238)
 
-_No JSDoc yet._
+What lead scoring needs besides the enquiry: starting price, capacity, availability and the current time.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1121,17 +1121,17 @@ _No JSDoc yet._
 
 ### `LeadBand`
 
-*type* · [src/services/insights.ts:239](../../../src/services/insights.ts#L239)
+*type* · [src/services/insights.ts:249](../../../src/services/insights.ts#L249)
 
 ```ts
 type LeadBand = 'hot' | 'warm' | 'cold'
 ```
 
-_No JSDoc yet._
+Lead temperature: hot, warm or cold.
 
 ### `leadScore`
 
-*function* · [src/services/insights.ts:246](../../../src/services/insights.ts#L246)
+*function* · [src/services/insights.ts:256](../../../src/services/insights.ts#L256)
 
 ```ts
 leadScore(l: LeadLike, ctx: LeadScoreContext)
@@ -1143,7 +1143,7 @@ is, and where it came from.
 
 ### `STAGE_ODDS`
 
-*const* · [src/services/insights.ts:313](../../../src/services/insights.ts#L313)
+*const* · [src/services/insights.ts:323](../../../src/services/insights.ts#L323)
 
 ```ts
 STAGE_ODDS: Record<LeadStatus, number>
@@ -1153,7 +1153,7 @@ Typical chance an enquiry at each stage ends in a booking (editable per vendor).
 
 ### `revenueForecast`
 
-*function* · [src/services/insights.ts:319](../../../src/services/insights.ts#L319)
+*function* · [src/services/insights.ts:329](../../../src/services/insights.ts#L329)
 
 ```ts
 revenueForecast(fromIso: string, months: number, certain: { date: string; amount: number }[], pipeline: { date: string; value: number; status: LeadStatus }[], odds: Partial<Record<LeadStatus, number>> = {})
@@ -1164,9 +1164,9 @@ weighted by their stage odds (likely), from the month of `fromIso`.
 
 ### `ConversionRow`
 
-*interface* · [src/services/insights.ts:349](../../../src/services/insights.ts#L349)
+*interface* · [src/services/insights.ts:360](../../../src/services/insights.ts#L360)
 
-_No JSDoc yet._
+Won, lost and open enquiries for one segment, with the win rate of the decided ones.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1179,7 +1179,7 @@ _No JSDoc yet._
 
 ### `conversionBy`
 
-*function* · [src/services/insights.ts:360](../../../src/services/insights.ts#L360)
+*function* · [src/services/insights.ts:371](../../../src/services/insights.ts#L371)
 
 ```ts
 conversionBy<T extends { status: LeadStatus }>(items: T[], keyOf: (x: T) => string): ConversionRow[]
@@ -1189,7 +1189,7 @@ Won, lost and open enquiries grouped by any key, best converting first.
 
 ### `budgetBand`
 
-*function* · [src/services/insights.ts:375](../../../src/services/insights.ts#L375)
+*function* · [src/services/insights.ts:386](../../../src/services/insights.ts#L386)
 
 ```ts
 budgetBand(budget: number | undefined, startingPrice: number)
@@ -1199,7 +1199,7 @@ Budget band for an enquiry, relative to the vendor's starting price.
 
 ### `replyBand`
 
-*function* · [src/services/insights.ts:383](../../../src/services/insights.ts#L383)
+*function* · [src/services/insights.ts:394](../../../src/services/insights.ts#L394)
 
 ```ts
 replyBand(l: Pick<LeadLike, 'createdAt' | 'history'>)
@@ -1209,7 +1209,7 @@ First-reply speed band from the enquiry's history.
 
 ### `DateDemand`
 
-*interface* · [src/services/insights.ts:392](../../../src/services/insights.ts#L392)
+*interface* · [src/services/insights.ts:403](../../../src/services/insights.ts#L403)
 
 _No JSDoc yet._
 
@@ -1225,7 +1225,7 @@ _No JSDoc yet._
 
 ### `dateDemand`
 
-*function* · [src/services/insights.ts:406](../../../src/services/insights.ts#L406)
+*function* · [src/services/insights.ts:417](../../../src/services/insights.ts#L417)
 
 ```ts
 dateDemand(date: string, ctx: { sait: boolean; requests: number }): DateDemand
@@ -1235,7 +1235,7 @@ How sought-after a date is: sait, Saturday, peak month and real requests for it.
 
 ### `GigFitInput`
 
-*interface* · [src/services/insights.ts:416](../../../src/services/insights.ts#L416)
+*interface* · [src/services/insights.ts:427](../../../src/services/insights.ts#L427)
 
 _No JSDoc yet._
 
@@ -1250,7 +1250,7 @@ _No JSDoc yet._
 
 ### `GigFitProfile`
 
-*interface* · [src/services/insights.ts:426](../../../src/services/insights.ts#L426)
+*interface* · [src/services/insights.ts:437](../../../src/services/insights.ts#L437)
 
 _No JSDoc yet._
 
@@ -1265,7 +1265,7 @@ _No JSDoc yet._
 
 ### `gigFit`
 
-*function* · [src/services/insights.ts:440](../../../src/services/insights.ts#L440)
+*function* · [src/services/insights.ts:451](../../../src/services/insights.ts#L451)
 
 ```ts
 gigFit(g: GigFitInput, p: GigFitProfile)
@@ -1276,7 +1276,7 @@ including travel time, against their own rates and calendar. Score 0–100.
 
 ### `WorkDay`
 
-*interface* · [src/services/insights.ts:481](../../../src/services/insights.ts#L481)
+*interface* · [src/services/insights.ts:492](../../../src/services/insights.ts#L492)
 
 _No JSDoc yet._
 
@@ -1288,7 +1288,7 @@ _No JSDoc yet._
 
 ### `shiftHours`
 
-*function* · [src/services/insights.ts:493](../../../src/services/insights.ts#L493)
+*function* · [src/services/insights.ts:504](../../../src/services/insights.ts#L504)
 
 ```ts
 shiftHours(start: string, end: string)
@@ -1298,7 +1298,7 @@ Hours on a job; an end before the start runs past midnight.
 
 ### `workloadSummary`
 
-*function* · [src/services/insights.ts:503](../../../src/services/insights.ts#L503)
+*function* · [src/services/insights.ts:514](../../../src/services/insights.ts#L514)
 
 ```ts
 workloadSummary(days: WorkDay[])
@@ -1309,7 +1309,7 @@ plan rest before the long peak-season runs.
 
 ### `ReconIssue`
 
-*interface* · [src/services/insights.ts:530](../../../src/services/insights.ts#L530)
+*interface* · [src/services/insights.ts:541](../../../src/services/insights.ts#L541)
 
 _No JSDoc yet._
 
@@ -1325,7 +1325,7 @@ _No JSDoc yet._
 
 ### `reconcileProject`
 
-*function* · [src/services/insights.ts:551](../../../src/services/insights.ts#L551)
+*function* · [src/services/insights.ts:562](../../../src/services/insights.ts#L562)
 
 ```ts
 reconcileProject(p: Project, ctx: { quotes: Quotation[]; payments: Payment[]; payables: Payable[]; refunds: Refund[] }): ReconIssue[]
@@ -1337,7 +1337,7 @@ no milestone or payment over-collected, refunds within the payment.
 
 ### `Rates`
 
-*interface* · [src/services/insights.ts:591](../../../src/services/insights.ts#L591)
+*interface* · [src/services/insights.ts:602](../../../src/services/insights.ts#L602)
 
 _No JSDoc yet._
 
@@ -1349,7 +1349,7 @@ _No JSDoc yet._
 
 ### `simulateRates`
 
-*function* · [src/services/insights.ts:602](../../../src/services/insights.ts#L602)
+*function* · [src/services/insights.ts:613](../../../src/services/insights.ts#L613)
 
 ```ts
 simulateRates(bookings: { pricingModel: PricingModel; agreedPrice: number; providerCost: number; platformFee: number }[], next: Rates)
@@ -1361,7 +1361,7 @@ price and a commission change moves the provider's payout.
 
 ### `satisfaction`
 
-*function* · [src/services/insights.ts:628](../../../src/services/insights.ts#L628)
+*function* · [src/services/insights.ts:639](../../../src/services/insights.ts#L639)
 
 ```ts
 satisfaction(reviews: Pick<ReviewRecord, 'overall'>[])
@@ -1372,7 +1372,7 @@ Net promoter style score from star reviews: 5★ promoters, 4★ passive,
 
 ### `ListingSignals`
 
-*interface* · [src/services/insights.ts:638](../../../src/services/insights.ts#L638)
+*interface* · [src/services/insights.ts:649](../../../src/services/insights.ts#L649)
 
 _No JSDoc yet._
 
@@ -1391,7 +1391,7 @@ _No JSDoc yet._
 
 ### `listingQuality`
 
-*function* · [src/services/insights.ts:652](../../../src/services/insights.ts#L652)
+*function* · [src/services/insights.ts:663](../../../src/services/insights.ts#L663)
 
 ```ts
 listingQuality(s: ListingSignals)
@@ -1401,7 +1401,7 @@ Profile completeness and trust, 0–100, with what to fix first.
 
 ### `busyDates`
 
-*function* · [src/services/insights.ts:670](../../../src/services/insights.ts#L670)
+*function* · [src/services/insights.ts:681](../../../src/services/insights.ts#L681)
 
 ```ts
 busyDates(projects: Project[], fromIso: string, days: number)
@@ -1411,7 +1411,7 @@ Functions per date (live projects only) and how many need each service.
 
 ### `openMilestones`
 
-*function* · [src/services/insights.ts:688](../../../src/services/insights.ts#L688)
+*function* · [src/services/insights.ts:699](../../../src/services/insights.ts#L699)
 
 ```ts
 openMilestones(p: Project)
@@ -1723,9 +1723,9 @@ call behind your own server later without touching screens.
 
 ### `PlanInput`
 
-*interface* · [src/services/planner.ts:26](../../../src/services/planner.ts#L26)
+*interface* · [src/services/planner.ts:27](../../../src/services/planner.ts#L27)
 
-_No JSDoc yet._
+Everything the plan wizard and onboarding collect, the input to `buildEvents` and `buildRequirements`.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1751,7 +1751,7 @@ _No JSDoc yet._
 
 ### `estimateRange`
 
-*function* · [src/services/planner.ts:63](../../../src/services/planner.ts#L63)
+*function* · [src/services/planner.ts:64](../../../src/services/planner.ts#L64)
 
 ```ts
 estimateRange(serviceId: string, guests: number, events = 1): [number, number]
@@ -1761,17 +1761,17 @@ Typical total cost range for a service in NPR.
 
 ### `estimateTotal`
 
-*function* · [src/services/planner.ts:85](../../../src/services/planner.ts#L85)
+*function* · [src/services/planner.ts:87](../../../src/services/planner.ts#L87)
 
 ```ts
 estimateTotal(serviceIds: string[], guests: number, events = 1): [number, number]
 ```
 
-_No JSDoc yet._
+Sum of the typical cost ranges of the services, in NPR.
 
 ### `allocateBudget`
 
-*function* · [src/services/planner.ts:99](../../../src/services/planner.ts#L99)
+*function* · [src/services/planner.ts:101](../../../src/services/planner.ts#L101)
 
 ```ts
 allocateBudget(total: number, serviceIds: string[], guests: number, events = 1): Record<string, number>
@@ -1782,7 +1782,7 @@ per-guest services (catering) never fall below their minimum feasible cost.
 
 ### `perUnitBudget`
 
-*function* · [src/services/planner.ts:116](../../../src/services/planner.ts#L116)
+*function* · [src/services/planner.ts:118](../../../src/services/planner.ts#L118)
 
 ```ts
 perUnitBudget(serviceId: string, total: number, guests: number, events = 1): [number, number]
@@ -1792,37 +1792,37 @@ Convert a total allocation into the service's own unit (per plate etc.).
 
 ### `runSheetFor`
 
-*function* · [src/services/planner.ts:126](../../../src/services/planner.ts#L126)
+*function* · [src/services/planner.ts:129](../../../src/services/planner.ts#L129)
 
 ```ts
 runSheetFor(type: EventType): RunItem[]
 ```
 
-_No JSDoc yet._
+A fresh wedding-day run sheet for a function type, every item pending.
 
 ### `buildEvents`
 
-*function* · [src/services/planner.ts:130](../../../src/services/planner.ts#L130)
+*function* · [src/services/planner.ts:134](../../../src/services/planner.ts#L134)
 
 ```ts
 buildEvents(input: PlanInput): ProjectEvent[]
 ```
 
-_No JSDoc yet._
+One function per selected event type, with provisional dates around the main date when none was confirmed.
 
 ### `buildRequirements`
 
-*function* · [src/services/planner.ts:155](../../../src/services/planner.ts#L155)
+*function* · [src/services/planner.ts:160](../../../src/services/planner.ts#L160)
 
 ```ts
 buildRequirements(input: PlanInput, events: ProjectEvent[]): Requirement[]
 ```
 
-_No JSDoc yet._
+One open requirement per selected service, with budgets from the couple's own figures or an allocation of the overall budget.
 
 ### `RENAMED_TASK_TITLES`
 
-*const* · [src/services/planner.ts:280](../../../src/services/planner.ts#L280)
+*const* · [src/services/planner.ts:285](../../../src/services/planner.ts#L285)
 
 ```ts
 RENAMED_TASK_TITLES: Record<string, string>
@@ -1832,7 +1832,7 @@ Checklist titles reworded since they were first saved on plans: old title → cu
 
 ### `taskTitleKey`
 
-*function* · [src/services/planner.ts:288](../../../src/services/planner.ts#L288)
+*function* · [src/services/planner.ts:293](../../../src/services/planner.ts#L293)
 
 ```ts
 taskTitleKey(title: string)
@@ -1842,7 +1842,7 @@ A task title in its current wording, so a plan saved with an older title isn't o
 
 ### `WEDDING_ONLY_TASKS`
 
-*const* · [src/services/planner.ts:291](../../../src/services/planner.ts#L291)
+*const* · [src/services/planner.ts:296](../../../src/services/planner.ts#L296)
 
 ```ts
 WEDDING_ONLY_TASKS= new Set( TASK_TEMPLATES.map((t) => t.title) .filter((title) => !CELEBRATION_TEMPLATES.som…
@@ -1852,7 +1852,7 @@ Titles that only make sense for a wedding; older non-wedding plans drop them (st
 
 ### `generateTasks`
 
-*function* · [src/services/planner.ts:298](../../../src/services/planner.ts#L298)
+*function* · [src/services/planner.ts:303](../../../src/services/planner.ts#L303)
 
 ```ts
 generateTasks(mainDate: string, services: string[], customerName: string, coordinatorName = 'Your coordinator', occasion = 'wedding'): ProjectTask[]
@@ -1862,7 +1862,7 @@ Personalised checklist for the occasion; overdue templates are compressed into t
 
 ### `suggestedTasks`
 
-*function* · [src/services/planner.ts:326](../../../src/services/planner.ts#L326)
+*function* · [src/services/planner.ts:331](../../../src/services/planner.ts#L331)
 
 ```ts
 suggestedTasks(project: Project): ProjectTask[]
@@ -1872,7 +1872,7 @@ Checklist tasks for the project's date and requested services that aren't on its
 
 ### `guideSuggestions`
 
-*function* · [src/services/planner.ts:336](../../../src/services/planner.ts#L336)
+*function* · [src/services/planner.ts:341](../../../src/services/planner.ts#L341)
 
 ```ts
 guideSuggestions(project: Project, ticked: string[] = []): ProjectTask[]
@@ -1884,7 +1884,7 @@ checklist ids) are left out. Weddings and engagements only.
 
 ### `buildTimeline`
 
-*function* · [src/services/planner.ts:362](../../../src/services/planner.ts#L362)
+*function* · [src/services/planner.ts:367](../../../src/services/planner.ts#L367)
 
 ```ts
 buildTimeline(project: Project, opts: { internal?: boolean } = {}): TimelineEntry[]
@@ -1895,9 +1895,9 @@ entries (meetings, milestones) stored on the project.
 
 ### `NextAction`
 
-*interface* · [src/services/planner.ts:385](../../../src/services/planner.ts#L385)
+*interface* · [src/services/planner.ts:391](../../../src/services/planner.ts#L391)
 
-_No JSDoc yet._
+The single next step suggested to the couple, with where to open it.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1910,17 +1910,17 @@ _No JSDoc yet._
 
 ### `nextBestAction`
 
-*function* · [src/services/planner.ts:396](../../../src/services/planner.ts#L396)
+*function* · [src/services/planner.ts:403](../../../src/services/planner.ts#L403)
 
 ```ts
 nextBestAction(project: Project, quotes: Quotation[]): NextAction
 ```
 
-_No JSDoc yet._
+The next step for the couple: a quote to review, a payment due, a deliverable to approve, a task, else inviting guests.
 
 ### `missingServices`
 
-*function* · [src/services/planner.ts:411](../../../src/services/planner.ts#L411)
+*function* · [src/services/planner.ts:418](../../../src/services/planner.ts#L418)
 
 ```ts
 missingServices(project: Project): string[]
@@ -1930,93 +1930,93 @@ Services couples usually need for their functions but haven't requested.
 
 ### `planningProgress`
 
-*function* · [src/services/planner.ts:417](../../../src/services/planner.ts#L417)
+*function* · [src/services/planner.ts:425](../../../src/services/planner.ts#L425)
 
 ```ts
 planningProgress(project: Project)
 ```
 
-_No JSDoc yet._
+Planning progress: confirmed services, finished shared tasks, payments, and an overall 0-1 score (50% services, 30% tasks, 20% paid).
 
 ### `savingTips`
 
-*function* · [src/services/planner.ts:429](../../../src/services/planner.ts#L429)
+*function* · [src/services/planner.ts:438](../../../src/services/planner.ts#L438)
 
 ```ts
 savingTips(project: Project): string[]
 ```
 
-_No JSDoc yet._
+Money-saving tips that apply to this project (peak season, guest count, bundles, decor reuse).
 
 ### `invitationText`
 
-*function* · [src/services/planner.ts:441](../../../src/services/planner.ts#L441)
+*function* · [src/services/planner.ts:451](../../../src/services/planner.ts#L451)
 
 ```ts
 invitationText(project: Project, tone: 'traditional' | 'modern' | 'nepali' = 'traditional'): string
 ```
 
-_No JSDoc yet._
+Invitation wording in the chosen tone (traditional, modern or Nepali) from the couple names, date and venue.
 
 ### `enquiryText`
 
-*function* · [src/services/planner.ts:452](../../../src/services/planner.ts#L452)
+*function* · [src/services/planner.ts:463](../../../src/services/planner.ts#L463)
 
 ```ts
 enquiryText(project: Project, serviceId: string): string
 ```
 
-_No JSDoc yet._
+A ready-to-send enquiry message for a service: functions and dates, guests, style and budget.
 
 ### `QUESTIONS_TO_ASK`
 
-*const* · [src/services/planner.ts:459](../../../src/services/planner.ts#L459)
+*const* · [src/services/planner.ts:471](../../../src/services/planner.ts#L471)
 
 ```ts
 QUESTIONS_TO_ASK: Record<string, string[]>
 ```
 
-_No JSDoc yet._
+Questions couples should ask a provider, by service id.
 
 ### `questionsToAsk`
 
-*function* · [src/services/planner.ts:468](../../../src/services/planner.ts#L468)
+*function* · [src/services/planner.ts:481](../../../src/services/planner.ts#L481)
 
 ```ts
 questionsToAsk(serviceId: string)
 ```
 
-_No JSDoc yet._
+Questions to ask a provider of the service, with general ones for services that have no list.
 
 ### `negotiationPoints`
 
-*function* · [src/services/planner.ts:471](../../../src/services/planner.ts#L471)
+*function* · [src/services/planner.ts:485](../../../src/services/planner.ts#L485)
 
 ```ts
 negotiationPoints(quote: Quotation, marketMedian?: number): string[]
 ```
 
-_No JSDoc yet._
+Points a couple can raise to negotiate a quotation: price against the market, discount, bundling, payment schedule, date changes.
 
 ### `summarizeReviews`
 
-*function* · [src/services/planner.ts:482](../../../src/services/planner.ts#L482)
+*function* · [src/services/planner.ts:497](../../../src/services/planner.ts#L497)
 
 ```ts
 summarizeReviews(reviews: { rating: number; text: string }[]): { average: number; highlights: string[]; concerns: string[] }
 ```
 
-_No JSDoc yet._
+Average rating plus highlights and concerns picked from keywords in the review text.
 
 ### `guestBandLabel`
 
-*function* · [src/services/planner.ts:499](../../../src/services/planner.ts#L499)
+*function* · [src/services/planner.ts:515](../../../src/services/planner.ts#L515)
 
 ```ts
 guestBandLabel(guests: number)
 ```
 
-_No JSDoc yet._
+The guest-count band ("<100" up to "1000+") a number of guests falls in.
 
 ## pricing.ts
 

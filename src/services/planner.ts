@@ -23,6 +23,7 @@ import type {
 } from '@/types/platform';
 import { daysUntil, formatMoney, formatMoneyCompact, formatNpr, formatShortDate, fromISODate, toISODate, uid } from '@/utils/format';
 
+/** Everything the plan wizard and onboarding collect, the input to `buildEvents` and `buildRequirements`. */
 export interface PlanInput {
   eventTypes: EventType[];
   city: string;
@@ -82,6 +83,7 @@ export function estimateRange(serviceId: string, guests: number, events = 1): [n
   return [Math.round(lo * mult), Math.round((lo + (hi - lo) * 0.45) * mult)];
 }
 
+/** Sum of the typical cost ranges of the services, in NPR. */
 export function estimateTotal(serviceIds: string[], guests: number, events = 1): [number, number] {
   return serviceIds.reduce<[number, number]>(
     (acc, id) => {
@@ -123,10 +125,12 @@ export function perUnitBudget(serviceId: string, total: number, guests: number, 
 }
 
 // Project generation
+/** A fresh wedding-day run sheet for a function type, every item pending. */
 export function runSheetFor(type: EventType): RunItem[] {
   return (EVENT_TYPE_BY_ID[type]?.runSheet ?? []).map(([time, title, owner], i) => ({ id: uid(`ri${i}`), time, title, owner, status: 'pending' }));
 }
 
+/** One function per selected event type, with provisional dates around the main date when none was confirmed. */
 export function buildEvents(input: PlanInput): ProjectEvent[] {
   const main = input.eventTypes[0] ?? 'WEDDING';
   const mainDate = input.dates[main] ?? null;
@@ -152,6 +156,7 @@ export function buildEvents(input: PlanInput): ProjectEvent[] {
   });
 }
 
+/** One open requirement per selected service, with budgets from the couple's own figures or an allocation of the overall budget. */
 export function buildRequirements(input: PlanInput, events: ProjectEvent[]): Requirement[] {
   const eventsFor = (serviceId: string) => {
     const matching = events.filter((e) => EVENT_TYPE_BY_ID[e.type]?.suggestedServices.includes(serviceId));
@@ -382,6 +387,7 @@ export function buildTimeline(project: Project, opts: { internal?: boolean } = {
 }
 
 // Guidance
+/** The single next step suggested to the couple, with where to open it. */
 export interface NextAction {
   title: string;
   body: string;
@@ -393,6 +399,7 @@ export interface NextAction {
   focus?: string;
 }
 
+/** The next step for the couple: a quote to review, a payment due, a deliverable to approve, a task, else inviting guests. */
 export function nextBestAction(project: Project, quotes: Quotation[]): NextAction {
   const pendingQuote = quotes.find((q) => q.projectId === project.id && (q.status === 'sent' || q.status === 'viewed'));
   if (pendingQuote) return { title: 'Review your quotation', body: `${pendingQuote.number} from ${pendingQuote.fromName} is waiting for you.`, href: `/quote/${pendingQuote.id}`, icon: 'document-text' };
@@ -414,6 +421,7 @@ export function missingServices(project: Project): string[] {
   return [...suggested].filter((s) => !requested.has(s));
 }
 
+/** Planning progress: confirmed services, finished shared tasks, payments, and an overall 0-1 score (50% services, 30% tasks, 20% paid). */
 export function planningProgress(project: Project) {
   const reqs = project.requirements.filter((r) => r.status !== 'CANCELLED');
   const confirmed = reqs.filter((r) => r.status === 'CONFIRMED').length;
@@ -426,6 +434,7 @@ export function planningProgress(project: Project) {
   return { services: { confirmed, total: reqs.length }, tasks: { done: doneTasks, total: tasks.length }, pay, overall: services * 0.5 + taskShare * 0.3 + paid * 0.2 };
 }
 
+/** Money-saving tips that apply to this project (peak season, guest count, bundles, decor reuse). */
 export function savingTips(project: Project): string[] {
   const tips: string[] = [];
   if (isPeakSeason(project.weddingDate)) tips.push('Your date is in peak season (Mangsir/Magh/Falgun/Baisakh). Weekday functions can be 15–25% cheaper.');
@@ -438,6 +447,7 @@ export function savingTips(project: Project): string[] {
 }
 
 // Text generation
+/** Invitation wording in the chosen tone (traditional, modern or Nepali) from the couple names, date and venue. */
 export function invitationText(project: Project, tone: 'traditional' | 'modern' | 'nepali' = 'traditional'): string {
   const names = project.partnerName ? `${project.customerName.split(' ')[0]} & ${project.partnerName.split(' ')[0]}` : project.title;
   const main = project.events.find((e) => e.type === project.eventType) ?? project.events[0];
@@ -449,6 +459,7 @@ export function invitationText(project: Project, tone: 'traditional' | 'modern' 
   return `With the blessings of our elders, we cordially invite you and your family to the auspicious wedding ceremony of\n\n${names}\n\non ${when} at ${where}.\n\nYour presence and blessings will make the occasion complete.`;
 }
 
+/** A ready-to-send enquiry message for a service: functions and dates, guests, style and budget. */
 export function enquiryText(project: Project, serviceId: string): string {
   const req = project.requirements.find((r) => r.serviceId === serviceId);
   const dates = project.events.filter((e) => !req || req.eventIds.includes(e.id)).map((e) => `${e.name} ${e.date ? formatShortDate(e.date) : '(date TBC)'}`);
@@ -456,6 +467,7 @@ export function enquiryText(project: Project, serviceId: string): string {
   return `Namaste! We're planning our ${project.eventType === 'WEDDING' ? 'wedding' : 'event'} in ${project.city} for about ${project.guests} guests (${dates.join(', ')}). We're looking for ${serviceName(serviceId).toLowerCase()}${req?.styles.length ? ` in a ${req.styles.join('/').toLowerCase()} style` : ''}.${budget} Could you share availability, packages and what's included? Thank you!`;
 }
 
+/** Questions couples should ask a provider, by service id. */
 export const QUESTIONS_TO_ASK: Record<string, string[]> = {
   venue: ['Is the date free for all our functions?', 'What is included in the rental (chairs, stage, generator)?', 'Can we bring outside caterers/decorators?', 'Parking capacity for the janti?', 'Cancellation and date-change policy?'],
   catering: ['Minimum plate guarantee?', 'Can we do a tasting?', 'Is service staff included per 50 guests?', 'Are VAT and service charge included?', 'How do you handle leftovers?'],
@@ -465,9 +477,11 @@ export const QUESTIONS_TO_ASK: Record<string, string[]> = {
   makeup: ['Is a trial included?', 'Which brands do you use?', 'How long does the bridal look take?', 'Do you travel to the venue?'],
 };
 
+/** Questions to ask a provider of the service, with general ones for services that have no list. */
 export const questionsToAsk = (serviceId: string) =>
   QUESTIONS_TO_ASK[serviceId] ?? ['What is included in your packages?', 'Are you available on our dates?', 'What are the payment terms?', 'What is your cancellation policy?'];
 
+/** Points a couple can raise to negotiate a quotation: price against the market, discount, bundling, payment schedule, date changes. */
 export function negotiationPoints(quote: Quotation, marketMedian?: number): string[] {
   const pts: string[] = [];
   const total = quote.items.reduce((s, i) => s + i.qty * i.rate, 0);
@@ -479,6 +493,7 @@ export function negotiationPoints(quote: Quotation, marketMedian?: number): stri
   return pts;
 }
 
+/** Average rating plus highlights and concerns picked from keywords in the review text. */
 export function summarizeReviews(reviews: { rating: number; text: string }[]): { average: number; highlights: string[]; concerns: string[] } {
   if (!reviews.length) return { average: 0, highlights: [], concerns: [] };
   const average = Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10;
@@ -496,4 +511,5 @@ export function summarizeReviews(reviews: { rating: number; text: string }[]): {
   return { average, highlights, concerns };
 }
 
+/** The guest-count band ("<100" up to "1000+") a number of guests falls in. */
 export const guestBandLabel = (guests: number) => bandFor(guests);

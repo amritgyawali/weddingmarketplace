@@ -1365,17 +1365,17 @@ Mirrored by `occasions` in supabase/migrations/0005_personas.sql.
 
 ### `BuiltInOccasionId`
 
-*type* · [src/data/occasions.ts:15](../../../src/data/occasions.ts#L15)
+*type* · [src/data/occasions.ts:16](../../../src/data/occasions.ts#L16)
 
 ```ts
 type BuiltInOccasionId = 'wedding' | 'engagement' | 'anniversary' | 'baby_shower' | 'newborn' | 'bratabandha' | 'birthday' | 'corporate' | 'other'
 ```
 
-_No JSDoc yet._
+Ids of the occasions that ship with the app.
 
 ### `OccasionId`
 
-*type* · [src/data/occasions.ts:17](../../../src/data/occasions.ts#L17)
+*type* · [src/data/occasions.ts:18](../../../src/data/occasions.ts#L18)
 
 ```ts
 type OccasionId = BuiltInOccasionId | (string & {})
@@ -1385,17 +1385,17 @@ Built-in ids plus any id a super admin creates.
 
 ### `HonoureeKind`
 
-*type* · [src/data/occasions.ts:19](../../../src/data/occasions.ts#L19)
+*type* · [src/data/occasions.ts:21](../../../src/data/occasions.ts#L21)
 
 ```ts
 type HonoureeKind = 'couple' | 'baby' | 'person' | 'org'
 ```
 
-_No JSDoc yet._
+Who a celebration is for: a couple, a baby, one person or an organisation.
 
 ### `OccasionVocab`
 
-*interface* · [src/data/occasions.ts:22](../../../src/data/occasions.ts#L22)
+*interface* · [src/data/occasions.ts:24](../../../src/data/occasions.ts#L24)
 
 Words that change with the occasion.
 
@@ -1408,19 +1408,19 @@ Words that change with the occasion.
 
 ### `VocabKey`
 
-*type* · [src/data/occasions.ts:33](../../../src/data/occasions.ts#L33)
+*type* · [src/data/occasions.ts:36](../../../src/data/occasions.ts#L36)
 
 ```ts
 type VocabKey = keyof OccasionVocab
 ```
 
-_No JSDoc yet._
+A word that changes with the occasion (the keys of `OccasionVocab`).
 
 ### `OccasionDef`
 
-*interface* · [src/data/occasions.ts:35](../../../src/data/occasions.ts#L35)
+*interface* · [src/data/occasions.ts:39](../../../src/data/occasions.ts#L39)
 
-_No JSDoc yet._
+An occasion: its functions, honourees, services, planner modules and vocabulary. Editable data held in `DbData.occasions`.
 
 | Member | Type | Notes |
 |---|---|---|
@@ -1442,27 +1442,27 @@ _No JSDoc yet._
 
 ### `BUILT_IN_OCCASIONS`
 
-*const* · [src/data/occasions.ts:66](../../../src/data/occasions.ts#L66)
+*const* · [src/data/occasions.ts:71](../../../src/data/occasions.ts#L71)
 
 ```ts
 BUILT_IN_OCCASIONS: OccasionDef[]
 ```
 
-_No JSDoc yet._
+The occasions that ship with the app; the seed for `DbData.occasions`.
 
 ### `DEFAULT_OCCASION_ID`
 
-*const* · [src/data/occasions.ts:213](../../../src/data/occasions.ts#L213)
+*const* · [src/data/occasions.ts:219](../../../src/data/occasions.ts#L219)
 
 ```ts
 DEFAULT_OCCASION_ID: BuiltInOccasionId
 ```
 
-_No JSDoc yet._
+The occasion used when none is known.
 
 ### `PROTECTED_OCCASIONS`
 
-*const* · [src/data/occasions.ts:215](../../../src/data/occasions.ts#L215)
+*const* · [src/data/occasions.ts:221](../../../src/data/occasions.ts#L221)
 
 ```ts
 PROTECTED_OCCASIONS: OccasionId[]
@@ -1472,7 +1472,7 @@ Occasions that can never be deleted: the app falls back to them.
 
 ### `VEHICLE_SERVICES`
 
-*const* · [src/data/occasions.ts:219](../../../src/data/occasions.ts#L219)
+*const* · [src/data/occasions.ts:225](../../../src/data/occasions.ts#L225)
 
 ```ts
 VEHICLE_SERVICES= ['wedding-car', 'luxury-car', 'bus-hire', 'jeep-hire', 'baggi']
@@ -1482,17 +1482,17 @@ Vehicle services added after the first release; the store's `migrate` adds them 
 
 ### `builtInOccasions`
 
-*function* · [src/data/occasions.ts:221](../../../src/data/occasions.ts#L221)
+*function* · [src/data/occasions.ts:228](../../../src/data/occasions.ts#L228)
 
 ```ts
 builtInOccasions(): OccasionDef[]
 ```
 
-_No JSDoc yet._
+A deep copy of the built-in occasions, safe to store and edit.
 
 ### `findOccasion`
 
-*function* · [src/data/occasions.ts:224](../../../src/data/occasions.ts#L224)
+*function* · [src/data/occasions.ts:231](../../../src/data/occasions.ts#L231)
 
 ```ts
 findOccasion(id: string | undefined, list: OccasionDef[] = BUILT_IN_OCCASIONS): OccasionDef | undefined
@@ -1502,7 +1502,7 @@ An occasion by id from a list (defaults to the built-ins).
 
 ### `occasionForEventType`
 
-*function* · [src/data/occasions.ts:227](../../../src/data/occasions.ts#L227)
+*function* · [src/data/occasions.ts:234](../../../src/data/occasions.ts#L234)
 
 ```ts
 occasionForEventType(type: EventType, list: OccasionDef[] = BUILT_IN_OCCASIONS): OccasionDef
@@ -1512,7 +1512,7 @@ The built-in occasion whose functions include this event type (weddings first).
 
 ### `occasionIdFor`
 
-*function* · [src/data/occasions.ts:231](../../../src/data/occasions.ts#L231)
+*function* · [src/data/occasions.ts:238](../../../src/data/occasions.ts#L238)
 
 ```ts
 occasionIdFor(label: string)

@@ -11317,28 +11317,28 @@
     {
      "name": "BuiltInOccasionId",
      "kind": "type",
-     "line": 15,
+     "line": 16,
      "signature": "= 'wedding' | 'engagement' | 'anniversary' | 'baby_shower' | 'newborn' | 'bratabandha' | 'birthday' | 'corporate' | 'other'",
-     "doc": ""
+     "doc": "Ids of the occasions that ship with the app."
     },
     {
      "name": "OccasionId",
      "kind": "type",
-     "line": 17,
+     "line": 18,
      "signature": "= BuiltInOccasionId | (string & {})",
      "doc": "Built-in ids plus any id a super admin creates."
     },
     {
      "name": "HonoureeKind",
      "kind": "type",
-     "line": 19,
+     "line": 21,
      "signature": "= 'couple' | 'baby' | 'person' | 'org'",
-     "doc": ""
+     "doc": "Who a celebration is for: a couple, a baby, one person or an organisation."
     },
     {
      "name": "OccasionVocab",
      "kind": "interface",
-     "line": 22,
+     "line": 24,
      "signature": "",
      "doc": "Words that change with the occasion.",
      "members": [
@@ -11371,16 +11371,16 @@
     {
      "name": "VocabKey",
      "kind": "type",
-     "line": 33,
+     "line": 36,
      "signature": "= keyof OccasionVocab",
-     "doc": ""
+     "doc": "A word that changes with the occasion (the keys of `OccasionVocab`)."
     },
     {
      "name": "OccasionDef",
      "kind": "interface",
-     "line": 35,
+     "line": 39,
      "signature": "",
-     "doc": "",
+     "doc": "An occasion: its functions, honourees, services, planner modules and vocabulary. Editable data held in `DbData.occasions`.",
      "members": [
       {
        "name": "id",
@@ -11477,56 +11477,56 @@
     {
      "name": "BUILT_IN_OCCASIONS",
      "kind": "const",
-     "line": 66,
+     "line": 71,
      "signature": ": OccasionDef[]",
-     "doc": ""
+     "doc": "The occasions that ship with the app; the seed for `DbData.occasions`."
     },
     {
      "name": "DEFAULT_OCCASION_ID",
      "kind": "const",
-     "line": 213,
+     "line": 219,
      "signature": ": BuiltInOccasionId",
-     "doc": ""
+     "doc": "The occasion used when none is known."
     },
     {
      "name": "PROTECTED_OCCASIONS",
      "kind": "const",
-     "line": 215,
+     "line": 221,
      "signature": ": OccasionId[]",
      "doc": "Occasions that can never be deleted: the app falls back to them."
     },
     {
      "name": "VEHICLE_SERVICES",
      "kind": "const",
-     "line": 219,
+     "line": 225,
      "signature": "= ['wedding-car', 'luxury-car', 'bus-hire', 'jeep-hire', 'baggi']",
      "doc": "Vehicle services added after the first release; the store's `migrate` adds them to saved built-in occasions."
     },
     {
      "name": "builtInOccasions",
      "kind": "function",
-     "line": 221,
+     "line": 228,
      "signature": "(): OccasionDef[]",
-     "doc": ""
+     "doc": "A deep copy of the built-in occasions, safe to store and edit."
     },
     {
      "name": "findOccasion",
      "kind": "function",
-     "line": 224,
+     "line": 231,
      "signature": "(id: string | undefined, list: OccasionDef[] = BUILT_IN_OCCASIONS): OccasionDef | undefined",
      "doc": "An occasion by id from a list (defaults to the built-ins)."
     },
     {
      "name": "occasionForEventType",
      "kind": "function",
-     "line": 227,
+     "line": 234,
      "signature": "(type: EventType, list: OccasionDef[] = BUILT_IN_OCCASIONS): OccasionDef",
      "doc": "The built-in occasion whose functions include this event type (weddings first)."
     },
     {
      "name": "occasionIdFor",
      "kind": "function",
-     "line": 231,
+     "line": 238,
      "signature": "(label: string)",
      "doc": "Lower-case, underscored id for a new occasion label."
     }
@@ -13957,23 +13957,23 @@
     {
      "name": "shareText",
      "kind": "function",
-     "line": 24,
+     "line": 25,
      "signature": "(content: string, fileName: string, mime: string)",
-     "doc": ""
+     "doc": "Writes text to a file and opens the share sheet (a download on web); toasts if it cannot."
     },
     {
      "name": "sharePdf",
      "kind": "function",
-     "line": 38,
+     "line": 39,
      "signature": "(html: string, fileName: string)",
      "doc": "Render HTML to a PDF and open the share sheet (print dialog on web)."
     },
     {
      "name": "CalendarItem",
      "kind": "interface",
-     "line": 52,
+     "line": 54,
      "signature": "",
-     "doc": "",
+     "doc": "One calendar entry: all-day when `time` is missing, else `durationHours` (default 3) from the start.",
      "members": [
       {
        "name": "title",
@@ -14016,56 +14016,56 @@
     {
      "name": "buildIcs",
      "kind": "function",
-     "line": 74,
+     "line": 77,
      "signature": "(items: CalendarItem[], calName = 'Vivah wedding'): string",
-     "doc": ""
+     "doc": "Builds an iCalendar (.ics) file for the items, each with a one-day-before reminder, in Asia/Kathmandu time."
     },
     {
      "name": "exportCalendar",
      "kind": "function",
-     "line": 91,
+     "line": 94,
      "signature": "(items: CalendarItem[], name = 'vivah-wedding')",
      "doc": "Opens an import in Apple/Google Calendar via the system share sheet."
     },
     {
      "name": "googleCalendarUrl",
      "kind": "function",
-     "line": 93,
+     "line": 97,
      "signature": "(item: CalendarItem): string",
-     "doc": ""
+     "doc": "The Google Calendar \"add event\" link for one item."
     },
     {
      "name": "addToGoogleCalendar",
      "kind": "function",
-     "line": 100,
+     "line": 105,
      "signature": "(item: CalendarItem)",
-     "doc": ""
+     "doc": "Opens the Google Calendar \"add event\" link for one item."
     },
     {
      "name": "toCsv",
      "kind": "function",
-     "line": 108,
+     "line": 114,
      "signature": "(rows: Record<string, unknown>[])",
-     "doc": ""
+     "doc": "Turns rows into CSV text using the first row's keys as headers; empty for no rows."
     },
     {
      "name": "exportCsv",
      "kind": "function",
-     "line": 114,
+     "line": 121,
      "signature": "(rows: Record<string, unknown>[], name: string)",
-     "doc": ""
+     "doc": "Shares the rows as a `<name>.csv` file."
     },
     {
      "name": "parseCsv",
      "kind": "function",
-     "line": 117,
+     "line": 124,
      "signature": "(text: string): Record<string, string>[]",
      "doc": "Minimal RFC-4180 parser (quoted cells, escaped quotes, CRLF)."
     },
     {
      "name": "pickCsv",
      "kind": "function",
-     "line": 153,
+     "line": 160,
      "signature": "(): Promise<Record<string, string>[] | null>",
      "doc": "Let the user pick a .csv file and parse it. Returns null when cancelled."
     }
@@ -14085,9 +14085,9 @@
     {
      "name": "HealthInput",
      "kind": "interface",
-     "line": 27,
+     "line": 28,
      "signature": "",
-     "doc": "",
+     "doc": "The counts a celebration's health score is worked out from.",
      "members": [
       {
        "name": "daysToGo",
@@ -14148,9 +14148,9 @@
     {
      "name": "HealthPart",
      "kind": "interface",
-     "line": 41,
+     "line": 43,
      "signature": "",
-     "doc": "",
+     "doc": "One weighted part of the health score, with its 0-1 value and a plain-words detail.",
      "members": [
       {
        "name": "id",
@@ -14187,23 +14187,23 @@
     {
      "name": "HealthPace",
      "kind": "type",
-     "line": 50,
+     "line": 53,
      "signature": "= 'ahead' | 'on_track' | 'behind' | 'done'",
-     "doc": ""
+     "doc": "Whether planning is ahead of, on track with, behind, or past the usual pace."
     },
     {
      "name": "weddingHealth",
      "kind": "function",
-     "line": 57,
+     "line": 60,
      "signature": "(i: HealthInput)",
      "doc": "How ready a celebration is, 0–100, from six weighted parts, and whether that\nis ahead of or behind where couples usually are with this many days to go\n(about a year of planning, most of it in the last six months)."
     },
     {
      "name": "TurnoutRates",
      "kind": "interface",
-     "line": 92,
+     "line": 96,
      "signature": "",
-     "doc": "",
+     "doc": "How many of the undecided guests usually come, and the buffer added on top.",
      "members": [
       {
        "name": "maybe",
@@ -14228,23 +14228,23 @@
     {
      "name": "DEFAULT_TURNOUT",
      "kind": "const",
-     "line": 101,
+     "line": 106,
      "signature": ": TurnoutRates",
-     "doc": ""
+     "doc": "Usual turnout: half the maybes, 70% of no-replies, plus a 5% buffer."
     },
     {
      "name": "guestHeads",
      "kind": "function",
-     "line": 104,
+     "line": 109,
      "signature": "(g: Pick<Guest, 'plusOnes' | 'children'>)",
      "doc": "Heads a guest brings: the RSVP count when given, else the guest, plus-ones and children."
     },
     {
      "name": "HeadcountRow",
      "kind": "interface",
-     "line": 106,
+     "line": 112,
      "signature": "",
-     "doc": "",
+     "doc": "Attendance for one function: RSVP counts, floor, expected, ceiling and plates to order.",
      "members": [
       {
        "name": "eventId",
@@ -14329,58 +14329,58 @@
     {
      "name": "headcountForecast",
      "kind": "function",
-     "line": 129,
+     "line": 135,
      "signature": "(guests: Guest[], events: Pick<ProjectEvent, 'id' | 'name' | 'date' | 'guests'>[], rates: TurnoutRates = DEFAULT_TURNOUT): HeadcountRow[]",
      "doc": "Expected attendance per function from the RSVPs so far: yes counts in full,\nmaybe and no reply at the usual turnout, declines not at all."
     },
     {
      "name": "PriceVerdict",
      "kind": "type",
-     "line": 167,
+     "line": 174,
      "signature": "= 'good' | 'fair' | 'high' | 'very_high'",
-     "doc": ""
+     "doc": "How a quoted price compares with the market."
     },
     {
      "name": "priceCheck",
      "kind": "function",
-     "line": 174,
+     "line": 181,
      "signature": "(price: number, market: number[], range: [number, number])",
      "doc": "Where a quoted unit price sits against the market: the listed starting\nprices of similar providers nearby, or the service's typical range when\nthere are too few of them."
     },
     {
      "name": "REGISTRATION_DAYS",
      "kind": "const",
-     "line": 189,
+     "line": 196,
      "signature": "= 35",
      "doc": "Days after the wedding within which a marriage is registered without a late fee."
     },
     {
      "name": "registrationDeadline",
      "kind": "function",
-     "line": 192,
+     "line": 199,
      "signature": "(weddingIso: string)",
      "doc": "The last day to register without a late fee, and how many days are left."
     },
     {
      "name": "tallyVotes",
      "kind": "function",
-     "line": 200,
+     "line": 207,
      "signature": "(options: string[], fields: Record<string, string | number | boolean> | undefined)",
      "doc": "Votes per option and the leader(s), from `vote:<voterId>` → option index fields."
     },
     {
      "name": "parseOptions",
      "kind": "function",
-     "line": 213,
+     "line": 220,
      "signature": "(text: string)",
      "doc": "Options typed one per line (or separated by commas), trimmed, de-duplicated, at most six."
     },
     {
      "name": "LeadLike",
      "kind": "interface",
-     "line": 217,
+     "line": 225,
      "signature": "",
-     "doc": "",
+     "doc": "The enquiry fields lead scoring reads.",
      "members": [
       {
        "name": "status",
@@ -14441,9 +14441,9 @@
     {
      "name": "LeadScoreContext",
      "kind": "interface",
-     "line": 229,
+     "line": 238,
      "signature": "",
-     "doc": "",
+     "doc": "What lead scoring needs besides the enquiry: starting price, capacity, availability and the current time.",
      "members": [
       {
        "name": "startingPrice",
@@ -14474,37 +14474,37 @@
     {
      "name": "LeadBand",
      "kind": "type",
-     "line": 239,
+     "line": 249,
      "signature": "= 'hot' | 'warm' | 'cold'",
-     "doc": ""
+     "doc": "Lead temperature: hot, warm or cold."
     },
     {
      "name": "leadScore",
      "kind": "function",
-     "line": 246,
+     "line": 256,
      "signature": "(l: LeadLike, ctx: LeadScoreContext)",
      "doc": "How likely an open enquiry is to book, 0–100, with the reasons. Budget fit,\ndate (soon, peak, free), guest fit, how complete and how fresh the enquiry\nis, and where it came from."
     },
     {
      "name": "STAGE_ODDS",
      "kind": "const",
-     "line": 313,
+     "line": 323,
      "signature": ": Record<LeadStatus, number>",
      "doc": "Typical chance an enquiry at each stage ends in a booking (editable per vendor)."
     },
     {
      "name": "revenueForecast",
      "kind": "function",
-     "line": 319,
+     "line": 329,
      "signature": "(fromIso: string, months: number, certain: { date: string; amount: number }[], pipeline: { date: string; value: number; status: LeadStatus }[], odds: Partial<Record<LeadStatus, number>> = {})",
      "doc": "Income by month: payouts already scheduled (certain) plus open enquiries\nweighted by their stage odds (likely), from the month of `fromIso`."
     },
     {
      "name": "ConversionRow",
      "kind": "interface",
-     "line": 349,
+     "line": 360,
      "signature": "",
-     "doc": "",
+     "doc": "Won, lost and open enquiries for one segment, with the win rate of the decided ones.",
      "members": [
       {
        "name": "key",
@@ -14547,28 +14547,28 @@
     {
      "name": "conversionBy",
      "kind": "function",
-     "line": 360,
+     "line": 371,
      "signature": "<T extends { status: LeadStatus }>(items: T[], keyOf: (x: T) => string): ConversionRow[]",
      "doc": "Won, lost and open enquiries grouped by any key, best converting first."
     },
     {
      "name": "budgetBand",
      "kind": "function",
-     "line": 375,
+     "line": 386,
      "signature": "(budget: number | undefined, startingPrice: number)",
      "doc": "Budget band for an enquiry, relative to the vendor's starting price."
     },
     {
      "name": "replyBand",
      "kind": "function",
-     "line": 383,
+     "line": 394,
      "signature": "(l: Pick<LeadLike, 'createdAt' | 'history'>)",
      "doc": "First-reply speed band from the enquiry's history."
     },
     {
      "name": "DateDemand",
      "kind": "interface",
-     "line": 392,
+     "line": 403,
      "signature": "",
      "doc": "",
      "members": [
@@ -14619,14 +14619,14 @@
     {
      "name": "dateDemand",
      "kind": "function",
-     "line": 406,
+     "line": 417,
      "signature": "(date: string, ctx: { sait: boolean; requests: number }): DateDemand",
      "doc": "How sought-after a date is: sait, Saturday, peak month and real requests for it."
     },
     {
      "name": "GigFitInput",
      "kind": "interface",
-     "line": 416,
+     "line": 427,
      "signature": "",
      "doc": "",
      "members": [
@@ -14671,7 +14671,7 @@
     {
      "name": "GigFitProfile",
      "kind": "interface",
-     "line": 426,
+     "line": 437,
      "signature": "",
      "doc": "",
      "members": [
@@ -14716,14 +14716,14 @@
     {
      "name": "gigFit",
      "kind": "function",
-     "line": 440,
+     "line": 451,
      "signature": "(g: GigFitInput, p: GigFitProfile)",
      "doc": "What a gig is really worth to this freelancer: pay after travel, per hour\nincluding travel time, against their own rates and calendar. Score 0–100."
     },
     {
      "name": "WorkDay",
      "kind": "interface",
-     "line": 481,
+     "line": 492,
      "signature": "",
      "doc": "",
      "members": [
@@ -14750,21 +14750,21 @@
     {
      "name": "shiftHours",
      "kind": "function",
-     "line": 493,
+     "line": 504,
      "signature": "(start: string, end: string)",
      "doc": "Hours on a job; an end before the start runs past midnight."
     },
     {
      "name": "workloadSummary",
      "kind": "function",
-     "line": 503,
+     "line": 514,
      "signature": "(days: WorkDay[])",
      "doc": "Streaks of back-to-back work days, late finishes and the busiest weeks, to\nplan rest before the long peak-season runs."
     },
     {
      "name": "ReconIssue",
      "kind": "interface",
-     "line": 530,
+     "line": 541,
      "signature": "",
      "doc": "",
      "members": [
@@ -14815,14 +14815,14 @@
     {
      "name": "reconcileProject",
      "kind": "function",
-     "line": 551,
+     "line": 562,
      "signature": "(p: Project, ctx: { quotes: Quotation[]; payments: Payment[]; payables: Payable[]; refunds: Refund[] }): ReconIssue[]",
      "doc": "Checks the money invariants of one project (AGENTS.md §5): accepted quote =\nΣ milestones, booking price = payable + fee, payables = provider payable,\nno milestone or payment over-collected, refunds within the payment."
     },
     {
      "name": "Rates",
      "kind": "interface",
-     "line": 591,
+     "line": 602,
      "signature": "",
      "doc": "",
      "members": [
@@ -14849,21 +14849,21 @@
     {
      "name": "simulateRates",
      "kind": "function",
-     "line": 602,
+     "line": 613,
      "signature": "(bookings: { pricingModel: PricingModel; agreedPrice: number; providerCost: number; platformFee: number }[], next: Rates)",
      "doc": "Platform fee on the same bookings under the current and proposed rates.\nThe provider's price is held fixed, so a markup change moves the couple's\nprice and a commission change moves the provider's payout."
     },
     {
      "name": "satisfaction",
      "kind": "function",
-     "line": 628,
+     "line": 639,
      "signature": "(reviews: Pick<ReviewRecord, 'overall'>[])",
      "doc": "Net promoter style score from star reviews: 5★ promoters, 4★ passive,\n3★ and below detractors. Also the average and star distribution."
     },
     {
      "name": "ListingSignals",
      "kind": "interface",
-     "line": 638,
+     "line": 649,
      "signature": "",
      "doc": "",
      "members": [
@@ -14932,21 +14932,21 @@
     {
      "name": "listingQuality",
      "kind": "function",
-     "line": 652,
+     "line": 663,
      "signature": "(s: ListingSignals)",
      "doc": "Profile completeness and trust, 0–100, with what to fix first."
     },
     {
      "name": "busyDates",
      "kind": "function",
-     "line": 670,
+     "line": 681,
      "signature": "(projects: Project[], fromIso: string, days: number)",
      "doc": "Functions per date (live projects only) and how many need each service."
     },
     {
      "name": "openMilestones",
      "kind": "function",
-     "line": 688,
+     "line": 699,
      "signature": "(p: Project)",
      "doc": "Milestones still to collect for a project (not paid or waived)."
     }
@@ -15312,9 +15312,9 @@
     {
      "name": "PlanInput",
      "kind": "interface",
-     "line": 26,
+     "line": 27,
      "signature": "",
-     "doc": "",
+     "doc": "Everything the plan wizard and onboarding collect, the input to `buildEvents` and `buildRequirements`.",
      "members": [
       {
        "name": "eventTypes",
@@ -15435,107 +15435,107 @@
     {
      "name": "estimateRange",
      "kind": "function",
-     "line": 63,
+     "line": 64,
      "signature": "(serviceId: string, guests: number, events = 1): [number, number]",
      "doc": "Typical total cost range for a service in NPR."
     },
     {
      "name": "estimateTotal",
      "kind": "function",
-     "line": 85,
+     "line": 87,
      "signature": "(serviceIds: string[], guests: number, events = 1): [number, number]",
-     "doc": ""
+     "doc": "Sum of the typical cost ranges of the services, in NPR."
     },
     {
      "name": "allocateBudget",
      "kind": "function",
-     "line": 99,
+     "line": 101,
      "signature": "(total: number, serviceIds: string[], guests: number, events = 1): Record<string, number>",
      "doc": "Split an overall budget across services by typical share, making sure\nper-guest services (catering) never fall below their minimum feasible cost."
     },
     {
      "name": "perUnitBudget",
      "kind": "function",
-     "line": 116,
+     "line": 118,
      "signature": "(serviceId: string, total: number, guests: number, events = 1): [number, number]",
      "doc": "Convert a total allocation into the service's own unit (per plate etc.)."
     },
     {
      "name": "runSheetFor",
      "kind": "function",
-     "line": 126,
+     "line": 129,
      "signature": "(type: EventType): RunItem[]",
-     "doc": ""
+     "doc": "A fresh wedding-day run sheet for a function type, every item pending."
     },
     {
      "name": "buildEvents",
      "kind": "function",
-     "line": 130,
+     "line": 134,
      "signature": "(input: PlanInput): ProjectEvent[]",
-     "doc": ""
+     "doc": "One function per selected event type, with provisional dates around the main date when none was confirmed."
     },
     {
      "name": "buildRequirements",
      "kind": "function",
-     "line": 155,
+     "line": 160,
      "signature": "(input: PlanInput, events: ProjectEvent[]): Requirement[]",
-     "doc": ""
+     "doc": "One open requirement per selected service, with budgets from the couple's own figures or an allocation of the overall budget."
     },
     {
      "name": "RENAMED_TASK_TITLES",
      "kind": "const",
-     "line": 280,
+     "line": 285,
      "signature": ": Record<string, string>",
      "doc": "Checklist titles reworded since they were first saved on plans: old title → current title."
     },
     {
      "name": "taskTitleKey",
      "kind": "function",
-     "line": 288,
+     "line": 293,
      "signature": "(title: string)",
      "doc": "A task title in its current wording, so a plan saved with an older title isn't offered the same task again."
     },
     {
      "name": "WEDDING_ONLY_TASKS",
      "kind": "const",
-     "line": 291,
+     "line": 296,
      "signature": "= new Set( TASK_TEMPLATES.map((t) => t.title) .filter((title) => !CELEBRATION_TEMPLATES.som…",
      "doc": "Titles that only make sense for a wedding; older non-wedding plans drop them (store migrate v5). Old wordings count too."
     },
     {
      "name": "generateTasks",
      "kind": "function",
-     "line": 298,
+     "line": 303,
      "signature": "(mainDate: string, services: string[], customerName: string, coordinatorName = 'Your coordinator', occasion = 'wedding'): ProjectTask[]",
      "doc": "Personalised checklist for the occasion; overdue templates are compressed into the remaining time."
     },
     {
      "name": "suggestedTasks",
      "kind": "function",
-     "line": 326,
+     "line": 331,
      "signature": "(project: Project): ProjectTask[]",
      "doc": "Checklist tasks for the project's date and requested services that aren't on its list yet (the \"Suggest tasks\" sheet)."
     },
     {
      "name": "guideSuggestions",
      "kind": "function",
-     "line": 336,
+     "line": 341,
      "signature": "(project: Project, ticked: string[] = []): ProjectTask[]",
      "doc": "Open remaining-days guide items, including earlier preparation, not on the\nwedding's task list yet. Earlier due dates become today. Items already ticked in the guide (`ticked`,\nchecklist ids) are left out. Weddings and engagements only."
     },
     {
      "name": "buildTimeline",
      "kind": "function",
-     "line": 362,
+     "line": 367,
      "signature": "(project: Project, opts: { internal?: boolean } = {}): TimelineEntry[]",
      "doc": "Customer-facing timeline built from live project data plus any manual\nentries (meetings, milestones) stored on the project."
     },
     {
      "name": "NextAction",
      "kind": "interface",
-     "line": 385,
+     "line": 391,
      "signature": "",
-     "doc": "",
+     "doc": "The single next step suggested to the couple, with where to open it.",
      "members": [
       {
        "name": "title",
@@ -15578,79 +15578,79 @@
     {
      "name": "nextBestAction",
      "kind": "function",
-     "line": 396,
+     "line": 403,
      "signature": "(project: Project, quotes: Quotation[]): NextAction",
-     "doc": ""
+     "doc": "The next step for the couple: a quote to review, a payment due, a deliverable to approve, a task, else inviting guests."
     },
     {
      "name": "missingServices",
      "kind": "function",
-     "line": 411,
+     "line": 418,
      "signature": "(project: Project): string[]",
      "doc": "Services couples usually need for their functions but haven't requested."
     },
     {
      "name": "planningProgress",
      "kind": "function",
-     "line": 417,
+     "line": 425,
      "signature": "(project: Project)",
-     "doc": ""
+     "doc": "Planning progress: confirmed services, finished shared tasks, payments, and an overall 0-1 score (50% services, 30% tasks, 20% paid)."
     },
     {
      "name": "savingTips",
      "kind": "function",
-     "line": 429,
+     "line": 438,
      "signature": "(project: Project): string[]",
-     "doc": ""
+     "doc": "Money-saving tips that apply to this project (peak season, guest count, bundles, decor reuse)."
     },
     {
      "name": "invitationText",
      "kind": "function",
-     "line": 441,
+     "line": 451,
      "signature": "(project: Project, tone: 'traditional' | 'modern' | 'nepali' = 'traditional'): string",
-     "doc": ""
+     "doc": "Invitation wording in the chosen tone (traditional, modern or Nepali) from the couple names, date and venue."
     },
     {
      "name": "enquiryText",
      "kind": "function",
-     "line": 452,
+     "line": 463,
      "signature": "(project: Project, serviceId: string): string",
-     "doc": ""
+     "doc": "A ready-to-send enquiry message for a service: functions and dates, guests, style and budget."
     },
     {
      "name": "QUESTIONS_TO_ASK",
      "kind": "const",
-     "line": 459,
+     "line": 471,
      "signature": ": Record<string, string[]>",
-     "doc": ""
+     "doc": "Questions couples should ask a provider, by service id."
     },
     {
      "name": "questionsToAsk",
      "kind": "function",
-     "line": 468,
+     "line": 481,
      "signature": "(serviceId: string)",
-     "doc": ""
+     "doc": "Questions to ask a provider of the service, with general ones for services that have no list."
     },
     {
      "name": "negotiationPoints",
      "kind": "function",
-     "line": 471,
+     "line": 485,
      "signature": "(quote: Quotation, marketMedian?: number): string[]",
-     "doc": ""
+     "doc": "Points a couple can raise to negotiate a quotation: price against the market, discount, bundling, payment schedule, date changes."
     },
     {
      "name": "summarizeReviews",
      "kind": "function",
-     "line": 482,
+     "line": 497,
      "signature": "(reviews: { rating: number; text: string }[]): { average: number; highlights: string[]; concerns: string[] }",
-     "doc": ""
+     "doc": "Average rating plus highlights and concerns picked from keywords in the review text."
     },
     {
      "name": "guestBandLabel",
      "kind": "function",
-     "line": 499,
+     "line": 515,
      "signature": "(guests: number)",
-     "doc": ""
+     "doc": "The guest-count band (\"<100\" up to \"1000+\") a number of guests falls in."
     }
    ]
   },
