@@ -24,6 +24,7 @@ export function quantile(sorted: number[], q: number): number {
 
 // ─── Couple: wedding health check ───────────────────────────────────────────
 
+/** The counts a celebration's health score is worked out from. */
 export interface HealthInput {
   daysToGo: number;
   services: { confirmed: number; total: number };
@@ -38,6 +39,7 @@ export interface HealthInput {
   committed: number;
 }
 
+/** One weighted part of the health score, with its 0-1 value and a plain-words detail. */
 export interface HealthPart {
   id: 'vendors' | 'payments' | 'tasks' | 'guests' | 'contracts' | 'budget';
   label: string;
@@ -47,6 +49,7 @@ export interface HealthPart {
   detail: string;
 }
 
+/** Whether planning is ahead of, on track with, behind, or past the usual pace. */
 export type HealthPace = 'ahead' | 'on_track' | 'behind' | 'done';
 
 /**
@@ -89,6 +92,7 @@ export function weddingHealth(i: HealthInput) {
 
 // ─── Couple: headcount forecast ─────────────────────────────────────────────
 
+/** How many of the undecided guests usually come, and the buffer added on top. */
 export interface TurnoutRates {
   /** Share of "maybe" heads who usually come (0–1). */
   maybe: number;
@@ -98,11 +102,13 @@ export interface TurnoutRates {
   buffer: number;
 }
 
+/** Usual turnout: half the maybes, 70% of no-replies, plus a 5% buffer. */
 export const DEFAULT_TURNOUT: TurnoutRates = { maybe: 0.5, pending: 0.7, buffer: 0.05 };
 
 /** Heads a guest brings: the RSVP count when given, else the guest, plus-ones and children. */
 export const guestHeads = (g: Pick<Guest, 'plusOnes' | 'children'>) => 1 + Math.max(0, g.plusOnes) + Math.max(0, g.children);
 
+/** Attendance for one function: RSVP counts, floor, expected, ceiling and plates to order. */
 export interface HeadcountRow {
   eventId: string;
   name: string;
@@ -164,6 +170,7 @@ export function headcountForecast(guests: Guest[], events: Pick<ProjectEvent, 'i
 
 // ─── Couple: fair price check ───────────────────────────────────────────────
 
+/** How a quoted price compares with the market. */
 export type PriceVerdict = 'good' | 'fair' | 'high' | 'very_high';
 
 /**
@@ -214,6 +221,7 @@ export const parseOptions = (text: string) => [...new Set(text.split(/[\n,|]/).m
 
 // ─── Vendor: lead scoring ───────────────────────────────────────────────────
 
+/** The enquiry fields lead scoring reads. */
 export interface LeadLike {
   status: LeadStatus;
   eventDate: string;
@@ -226,6 +234,7 @@ export interface LeadLike {
   history?: { status: LeadStatus; at: string }[];
 }
 
+/** What lead scoring needs besides the enquiry: starting price, capacity, availability and the current time. */
 export interface LeadScoreContext {
   /** The vendor's listed starting price (one unit). */
   startingPrice: number;
@@ -236,6 +245,7 @@ export interface LeadScoreContext {
   nowIso: string;
 }
 
+/** Lead temperature: hot, warm or cold. */
 export type LeadBand = 'hot' | 'warm' | 'cold';
 
 /**
@@ -346,6 +356,7 @@ export function revenueForecast(
 
 // ─── Vendor: conversion by segment ──────────────────────────────────────────
 
+/** Won, lost and open enquiries for one segment, with the win rate of the decided ones. */
 export interface ConversionRow {
   key: string;
   total: number;

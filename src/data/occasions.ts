@@ -12,10 +12,12 @@ import type { EventType } from '@/types/platform';
 import { PLANNER_MODULES, type PlannerModule } from './capabilities';
 import { SERVICES } from './services';
 
+/** Ids of the occasions that ship with the app. */
 export type BuiltInOccasionId = 'wedding' | 'engagement' | 'anniversary' | 'baby_shower' | 'newborn' | 'bratabandha' | 'birthday' | 'corporate' | 'other';
 /** Built-in ids plus any id a super admin creates. */
 export type OccasionId = BuiltInOccasionId | (string & {});
 
+/** Who a celebration is for: a couple, a baby, one person or an organisation. */
 export type HonoureeKind = 'couple' | 'baby' | 'person' | 'org';
 
 /** Words that change with the occasion. */
@@ -30,8 +32,10 @@ export interface OccasionVocab {
   noun: string;
 }
 
+/** A word that changes with the occasion (the keys of `OccasionVocab`). */
 export type VocabKey = keyof OccasionVocab;
 
+/** An occasion: its functions, honourees, services, planner modules and vocabulary. Editable data held in `DbData.occasions`. */
 export interface OccasionDef {
   id: OccasionId;
   label: string;
@@ -63,6 +67,7 @@ const ALL_MODULES = [...PLANNER_MODULES];
 
 const vocab = (eventDay: string, hosts: string, planTitle: string, noun: string): OccasionVocab => ({ eventDay, hosts, planTitle, noun });
 
+/** The occasions that ship with the app; the seed for `DbData.occasions`. */
 export const BUILT_IN_OCCASIONS: OccasionDef[] = [
   {
     id: 'wedding',
@@ -210,6 +215,7 @@ export const BUILT_IN_OCCASIONS: OccasionDef[] = [
   },
 ];
 
+/** The occasion used when none is known. */
 export const DEFAULT_OCCASION_ID: BuiltInOccasionId = 'wedding';
 /** Occasions that can never be deleted: the app falls back to them. */
 export const PROTECTED_OCCASIONS: OccasionId[] = ['wedding', 'other'];
@@ -218,6 +224,7 @@ export const PROTECTED_OCCASIONS: OccasionId[] = ['wedding', 'other'];
 /** Vehicle services added after the first release; the store's `migrate` adds them to saved built-in occasions. */
 export const VEHICLE_SERVICES = ['wedding-car', 'luxury-car', 'bus-hire', 'jeep-hire', 'baggi'];
 
+/** A deep copy of the built-in occasions, safe to store and edit. */
 export const builtInOccasions = (): OccasionDef[] => BUILT_IN_OCCASIONS.map((o) => ({ ...o, eventTypes: [...o.eventTypes], defaultServices: [...o.defaultServices], services: [...o.services], modules: [...o.modules], vocab: { ...o.vocab } }));
 
 /** An occasion by id from a list (defaults to the built-ins). */
